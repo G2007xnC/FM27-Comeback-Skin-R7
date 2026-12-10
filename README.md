@@ -1,6 +1,6 @@
 # FM27 Comeback Skin 1.9.6 — unofficial 27.2.0 update (R7)
 
-An English installer and a frozen copy of the 14 skin files for **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/). This compatibility update is independent. The installer language does not change your in-game language.
+An English installer and a frozen copy of the 14 skin files for **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/). 
 
 ## Install
 
@@ -8,8 +8,6 @@ An English installer and a frozen copy of the 14 skin files for **Football Manag
 2. Open the installer and select the game folder containing `fm.exe`.
 3. To use existing club, city, stadium or trophy picture packs, leave the picture option enabled and select the graphics folder containing your extracted packs. You can turn this off when installing only the skin.
 4. Select **Install Skin**. The installer checks the game executable and asset versions. If it rejects a file, stop and check the game version and any other installed skin.
-
-R5 and R6 are supported upgrade paths. To reverse the skin changes, close the game and select **Restore Original**. **Restore Picture Mappings** is a separate action. Keep any backups made by the installer. External picture collections are supplied by their owners.
 
 **Installer ZIP SHA-256**  
 `73a9f99dd1b1f544a55acb3d5766daf1839310148ca4eea094072eba2a81eab0`
@@ -19,9 +17,7 @@ R5 and R6 are supported upgrade paths. To reverse the skin changes, close the ga
 
 ## What changed in R7
 
-The stadium card in Club Information had an extra half-width class. R7 removes that class only on the stadium card. Its picture follows the width of the right column, and the existing labels, picture mappings and automatic scaling remain in place. Long labels can still shorten or wrap in narrow windows.
-
-The Messages list uses its R5 template again. The R6 change to the estimated message row height has been rolled back. R7 makes no general performance or layout change.
+Fixed original skin's incompatibility with the Sortitoutsi's Trophies megapack.
 
 ## Contents
 
