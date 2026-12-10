@@ -1,5 +1,7 @@
 # Stadium asset change
 
+For an editable checkout of the entire released skin, see [the whole-skin editing tools](../skin-build/README.md). This directory documents the smaller R5-to-R7 stadium change.
+
 `build_r7.py` contains the R5-to-R7 stadium edit and the addressable catalog update. It accepts an existing copy of the 14 matching R5 resources. R5 inputs are not included here. See [the asset manifest](../../manifests/assets.json) for the expected input and output hashes.
 
 The target is `ClubInfoReportBlock`, path ID `756759369436687353`, in the gameworld visual tree preload bundle. The guarded edit selects the unique stadium tile in the `fmet-c24-right` column. Its R5 class list is `["width-50-percent", "fmet-c24-stadium"]`. Its R7 class list is `["fmet-c24-stadium"]`. This preserves both children and all picture and text bindings. The catalog binary receives the new bundle CRC and size, and its hash is regenerated.

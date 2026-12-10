@@ -1,0 +1,112 @@
+{
+  "release": "FM27 Comeback Skin 27.2.0 R7 Windows Steam",
+  "installer_sha256": "e52459d19b88701123b25ea0c98cc1e49e3cc6e39c3182f82c4a04ff5d9e6bc5",
+  "release_zip_sha256": "73a9f99dd1b1f544a55acb3d5766daf1839310148ca4eea094072eba2a81eab0",
+  "catalog_sha256": "1af5986052ad692d804ccaf1d4cf71749a214fa98af8c2685c41de887f11967a",
+  "plans_sha256": "e5851e4a60e9c4b427f9485206e3c9e6e6c6805e357a66c82875d748807a7474",
+  "aux_inputs": {
+    "team_map.txt": "8704322f24bdab086f2988407d90ed7295327552ba0e497baa61383962ae387f",
+    "fmet_city_none.png": "0237a516d9c0e4f6c1468fff20fb4e03e5b1ae1641c798b725aef3e242a685f2",
+    "fmet_std_none.png": "0237a516d9c0e4f6c1468fff20fb4e03e5b1ae1641c798b725aef3e242a685f2",
+    "font-license": "393a694c7dee6694a22c73049e95cea5d0808697a872c435862d33c0afc67091"
+  },
+  "payload": {
+    "blank": {
+      "bytes": 1596,
+      "sha256": "38e83c1929b7389b8f2b095ff2b967253821a950392359f8b5efee17610deaae"
+    },
+    "g0_0": {
+      "bytes": 1280667,
+      "sha256": "76b99cae07b17f26343449fda321fea59d824bce8ad3236eefb698bb0c414bc6"
+    },
+    "g0_1": {
+      "bytes": 472,
+      "sha256": "464014506c66ca295d18e06020dc456461fd6236511d1cd2ba80058c004450ee"
+    },
+    "g10_0": {
+      "bytes": 932994,
+      "sha256": "b8410bf6a5f0b9acd3f9a6207c384878ad84cf42a7e5565489d5be184992b26f"
+    },
+    "g11_0": {
+      "bytes": 7829110,
+      "sha256": "e52dba26d958271c1a504963ab70a0f87eb49b774d2c1940d015a9d1e56f63f6"
+    },
+    "g11_1": {
+      "bytes": 6460773,
+      "sha256": "200c947e4a46a0355ff17babf60dc91f1c8fb43eeac2ccb7ca310c84a982ab54"
+    },
+    "g12_0": {
+      "bytes": 3770103,
+      "sha256": "fc801280e64b7336e5d03e69c87c00db901677500194d8ccd1f49c46e93329a8"
+    },
+    "g13_0": {
+      "bytes": 538865,
+      "sha256": "7e2847f7c6cb3da3f35b26b878084611c9c9df9a3b333c9946bcd5d77ffe9014"
+    },
+    "g1_0": {
+      "bytes": 53,
+      "sha256": "3e5ca38ec40f8f7bd1b7c581e21b4e97a34f23ceeee35e0cd2178a12bb4eb58c"
+    },
+    "g1_1": {
+      "bytes": 53,
+      "sha256": "81c122c3a16c9baaacae7bc72565d081346c48afbef2c609bef9a2f4fa6d34a0"
+    },
+    "g2_0": {
+      "bytes": 58947,
+      "sha256": "6f09fad20fea2927a588ae766f75466488ae5ba76bc3e09482a16d3b7e07b10a"
+    },
+    "g3_0": {
+      "bytes": 4374,
+      "sha256": "cd752cdf23244bd8de5c1dc5e2c9fa6dcecbecef76b7c50239f26b036da04f7f"
+    },
+    "g3_1": {
+      "bytes": 4167,
+      "sha256": "50f777c5fb8c2c9b06111d474dcce61c85330df6b6961015625e1e832924cba2"
+    },
+    "g4_0": {
+      "bytes": 22189,
+      "sha256": "1fb5694d8ecd4f9806d06c7062314891a8f96f0e58d4f0d79f307c47fd9b7371"
+    },
+    "g5_0": {
+      "bytes": 84461,
+      "sha256": "24fc75d6011390d1f214c904e42921995b75e94fb5c5e42030f95f53fea0e04c"
+    },
+    "g6_0": {
+      "bytes": 122418,
+      "sha256": "c992646e737fe37ea98d55b0a856a9a4d76391fa1bbc7258b1385d4d8d92a1cc"
+    },
+    "g6_1": {
+      "bytes": 120111,
+      "sha256": "cd0e7ce2f6a71703828655e049977bf5cdd8bb072c46c799971e4c1e99ccffdc"
+    },
+    "g7_0": {
+      "bytes": 8828239,
+      "sha256": "3d35df66f1bb817a84c7b307735b961c0b4a880020b8c694a3138948c582146e"
+    },
+    "g7_1": {
+      "bytes": 759909,
+      "sha256": "3cf7664d79d57618055cfd55f98011f86b7e789bdbfe4d4bf73b7f8f5fa3e99f"
+    },
+    "g8_0": {
+      "bytes": 186700,
+      "sha256": "dfa75da78085a33ff0dd2def116f3da7853c5cb2eec206db5c5c99b7fda3c1a6"
+    },
+    "g9_0": {
+      "bytes": 365249,
+      "sha256": "040c2752999a2514f9091e677ba0232338da42631ce729fb6f4732b9db587ec8"
+    },
+    "license": {
+      "bytes": 2008,
+      "sha256": "37a689e44fb667469d600029731bb3e2e0cd2dc623ed88cfdc8b8e05dd75615c"
+    },
+    "team": {
+      "bytes": 597664,
+      "sha256": "07ca23b489e5779c925a4518155c6ba13268c34c9e5bd44bde9b919fd4edab6d"
+    }
+  },
+  "normalized_sha256": "037c6468f6883aa481145faf9d4018063eac7d1e9ab13aad7c16c5ca3d684eef",
+  "lf_source_sha256": {
+    "Files.cs": "80622e72a7864694dafe131ed318333570b8cf812dad4b6b4999b18b14f224d4",
+    "Plans.cs": "e5851e4a60e9c4b427f9485206e3c9e6e6c6805e357a66c82875d748807a7474"
+  }
+}

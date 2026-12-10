@@ -1,0 +1,72 @@
+# Edit the complete R7 skin locally
+
+This directory provides code to open all twelve R7 Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Supply your own R7 files. No bundle, texture, font, game catalog, extracted object or original installer is included here.
+
+The editable data comes from Unity's serialized type trees. It includes the UI hierarchy, classes, styles, bindings, tables, textures and other objects that survived compilation. The original author's Unity Editor project, original UXML/USS source, imported design files and project settings were not available for this release. This tool cannot recreate those originals or edit game logic that resides in the game executable or an external plugin.
+
+## Requirements
+
+- Python 3.12, UnityPy 1.25.4 and lz4 4.4.5 were used for verification. Install the two packages in your own Python environment.
+- For editing, supply a complete, accepted R7 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
+- A full editable checkout creates over 21,000 files. Allow about 1 GB for the first checkout and extra space for variants. A single-object export needs much less space.
+
+## Export and change an object
+
+Run these commands from this directory. The examples use placeholder paths.
+
+```text
+python skin_editor.py list R7 --name ClubInfoReportBlock
+python skin_editor.py export R7 MY_STADIUM_EDIT --bundle ui-visualtreeassets_assets_gameworldvisualtreeassetpreload.bundle --id 756759369436687353
+python skin_editor.py build R7 MY_STADIUM_EDIT MY_NEW_SKIN
+```
+
+Between the second and third commands, edit the JSON under `MY_STADIUM_EDIT/objects/`. The local `checkout.json` records the asset name, path ID, type and original hashes. Keep that index intact. The output directory contains the complete fourteen-file skin, including its updated addressable catalog. The tool never overwrites the supplied R7 directory.
+
+To work on the **whole skin**, omit the filters.
+
+```text
+python skin_editor.py export R7 MY_FULL_CHECKOUT
+python skin_editor.py build R7 MY_FULL_CHECKOUT MY_NEW_SKIN
+```
+
+This exports all 21,984 serialized objects and the two streamed data members that travel alongside serialized objects. Use `--format raw` to export original object bytes instead of JSON. A complete bundle or full checkout includes applicable `.resS` streams under `streams/`. A single-object export omits those streams. The embedded binary fields in a JSON tree use a tagged base64 representation. A full export of the accepted release returned a readable type tree for every object.
+
+Builds preserve untouched bundles verbatim. For each changed bundle, the builder checks that all path IDs are intact, every unchanged serialized object retained its exact bytes, changed JSON trees round-trip, and streamed data has the expected hashes. It updates the bundle CRC, size and catalog hash. Stream replacements must preserve length. Changing object IDs, adding new objects, resizing streamed data or rewriting the asset dependency graph is outside the editor's scope. Schema-valid changes can still break the game UI. Verify your own builds in a disposable profile before distribution.
+
+## Rebuild from an earlier compiled skin
+
+`pipeline.py` implements the R4-to-R5 report styling changes and R5-to-R7 stadium edit. It accepts a verified R4 or R5 asset snapshot and creates a new directory. It refuses unknown input hashes and checks every intermediate and final asset against [assets.json](assets.json).
+
+```text
+python pipeline.py R4 NEW_R7 --from r4 --to r7
+python pipeline.py R4 NEW_R5 --from r4 --to r5
+python pipeline.py R5 NEW_R7 --from r5 --to r7
+```
+
+R7 intentionally uses the R5 inbox template. R6's separate inbox experiment is outside this path. This pipeline does not build the original 1.9.6 skin from an empty Unity project or reconstruct R4 solely from the stock game and legacy skin.
+
+## What matches the original inputs
+
+[object-provenance.json](object-provenance.json) records an independent comparison of the 21,984 R7 objects against the compiled 27.2.0 stock game and the original 1.9.6 skin for 27.1.1. A match required the same bundle, path ID, Unity type and raw SHA-256. The report includes counts and identifiers/hashes for objects matching neither source. No object content is included.
+
+| R7 object's bytes | Count |
+| --- | ---: |
+| Match both inputs | 15,592 |
+| Match stock 27.2.0 only | 4,950 |
+| Match the legacy skin only | 1,057 |
+| Match neither at the same path ID | 385 |
+
+The counts describe serialized bytes. They do not establish ownership or the number of edits made by a person. The [historical repair tools](../history/README.md) cover the R3 footer stylesheet and the complete R3-to-R4 asset change. No verified complete build from only the original 27.1.1 skin and the stock 27.2.0 game to R3 is available. The 385 unmatched objects are available in editable form by exporting a user-supplied accepted R7 bundle.
+
+To repeat the comparison, supply your own clean stock tree, original flat twelve-bundle skin directory and R7 tree. The script validates input hashes first.
+
+```text
+python compare_sources.py STOCK_27_2_0 LEGACY_1_9_6_SKIN R7 MY_COMPARISON.json
+```
+
+## What was tested
+
+- A separate build starting from the fourteen verified R4 files reproduced all fourteen R5 hashes and then all fourteen R7 hashes.
+- A full export produced 21,984 editable JSON objects, with no raw-only fallback. A no-edit build reproduced the exact fourteen R7 files. The two streamed members are each 143,376 bytes.
+- An actual edit to the stadium object's class list rebuilt the gameworld bundle, its catalog and hash. The modified object's raw bytes and decoded tree matched the historical R5 stadium object. All other 10,289 objects in that bundle retained their original bytes.
+- A fixed-size test edit to a streamed member rebuilt its bundle and catalog and preserved all serialized objects. These were offline file tests. No game or installer was started.

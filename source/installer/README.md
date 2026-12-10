@@ -12,7 +12,7 @@ The seven C# files in this directory are byte-for-byte copies of the source reta
 | SetupUI.cs | English Windows Forms interface |
 | UserPackage.cs | Reads embedded payloads, applies their recipes and displays credits |
 
-The original build used the .NET Framework C# compiler, `/target:winexe`, `/platform:anycpu`, `/optimize+`, this application manifest and references to WindowsBase, PresentationCore, System.Xaml, System.Windows.Forms and System.Drawing. Each compressed data stream was linked under its `payload.*` manifest resource name.
+The original build used the .NET Framework C# compiler, `/target:winexe`, `/platform:anycpu`, `/optimize+`, this application manifest and references to WindowsBase, PresentationCore, System.Xaml, System.Windows.Forms and System.Drawing. Each compressed data stream was linked under its `payload.*` manifest resource name. To build without taking those streams from the shipped EXE, follow the [independent build and verification instructions](../rebuild/README.md).
 
 Compiling the seven files alone does not produce a functional installer. Its embedded payloads include file reconstruction and restoration data, picture mapping data, placeholders and the font notice. The release ZIP already contains these inside the accepted executable.
 
@@ -39,4 +39,4 @@ $argsList += @(Get-ChildItem -LiteralPath ./payload -File | Sort-Object Name | F
 if ($LASTEXITCODE) { throw "Compiler exited with $LASTEXITCODE" }
 ```
 
-This recipe reuses the accepted embedded data. Regenerating the payloads from their original inputs requires the matching 27.2.0 stock resources and picture setup assets. Those originals and the historical installer packing environment are not distributed separately here. The compiler was not rerun for this source snapshot. A byte-for-byte installer rebuild is not claimed.
+This recipe reuses the embedded release data. The [independent verification](../rebuild/verification.md) regenerated all 23 streams from separate inputs and used ordinal resource-name ordering to rebuild the EXE. All bytes outside the compiler timestamp and module identifier fields matched. The fresh EXE has its own SHA-256.

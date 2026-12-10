@@ -2,7 +2,17 @@
 
 An English installer and a frozen copy of the 14 skin files for **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/). 
 
+## Source and licenses
+
+The R7 contributors' installer source and build tools are available under the [MIT License](source/LICENSE). The complete skin also contains materials from FM Extra Time and Football Manager. See [what you can reuse](LICENSING.md) before redistributing the bundles or installer.
+
+- [Edit the whole skin locally](source/skin-build/README.md). Export objects across all 12 bundles, make changes and rebuild a complete 14-file skin. The guide identifies which historical inputs are still unavailable.
+- [Rebuild the earlier compatibility repairs](source/history/README.md), including the R3 footer stylesheet and the R4 career statistics row. With the matching R3 baseline and the original v1.9.6 skin files, the documented steps now cover R3 through R7.
+- [Rebuild the installer from separate inputs](source/rebuild/README.md), then [verify it against the published R7](source/rebuild/verification.md). The build and comparison do not require running the installer.
+
 ## Install
+
+**Without an installer:** Download the [R7 source ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/archive/refs/tags/R7.zip), which contains the 14 ready-to-use skin files. Follow the [manual installation and restore instructions](MANUAL-INSTALL.md). The steps below are the alternative Windows installer route.
 
 1. Close Football Manager 27. Download [the R7 English installer ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7/FM27-Comeback-Skin-27.2.0-R7-Setup-EN.zip) and extract `ComebackSkinSetup.exe`.
 2. Open the installer and select the game folder containing `fm.exe`.
