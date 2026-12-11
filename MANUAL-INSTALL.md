@@ -1,4 +1,4 @@
-# Install or restore R7.1
+# Install or restore R7.2
 
 For Football Manager 27.2.0 on Windows Steam. The full package includes two catalogs and twelve bundles.
 
@@ -9,6 +9,10 @@ For Football Manager 27.2.0 on Windows Steam. The full package includes two cata
 
 **Restore.** Close FM and copy your complete backup back to its original paths. Keep the two catalogs and the twelve bundles from the same backup together.
 
+
+## Player Header Patch for R7.1
+
+Apply this package only to an existing R7.1 installation. Close FM, back up the three matching R7.1 files, then extract the patch into the folder containing `fm.exe`. To return to R7.1, restore those three files together. You can upgrade from the patch using either full R7.2 package.
 
 ## English installer
 
