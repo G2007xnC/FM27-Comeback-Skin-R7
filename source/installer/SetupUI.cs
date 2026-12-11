@@ -11,7 +11,7 @@ internal sealed class SetupUI:Form {
     void Add(Control c,int x,int y,int width,int height){c.SetBounds(x,y,width,height);Controls.Add(c);}
     internal SetupUI(){
         Text="FM27 Comeback Skin Setup";AutoScaleMode=AutoScaleMode.Dpi;Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(650,375);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
-        Add(new Label{Text="Comeback Skin 1.9.6  |  Windows Steam 27.2.0  |  R7.3"},20,16,605,25);
+        Add(new Label{Text="Comeback Skin 1.9.6  |  Windows Steam 27.2.0  |  R7.4"},20,16,605,25);
         Add(new Label{Text="Game folder (contains fm.exe)"},20,52,610,23);Add(game,20,77,496,30);Add(gameBrowse,524,75,103,31);
         Add(include,20,118,605,28);Add(new Label{Text="FM27 graphics folder (contains your extracted picture packs)"},20,152,610,23);
         Add(graphics,20,178,496,30);Add(picBrowse,524,176,103,31);

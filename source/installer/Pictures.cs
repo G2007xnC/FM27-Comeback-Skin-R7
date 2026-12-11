@@ -48,6 +48,8 @@ internal static class Pictures {
     }
     internal sealed class Index {
         internal readonly Dictionary<string,string> Inside=new Dictionary<string,string>(),Outside=new Dictionary<string,string>(),Club=new Dictionary<string,string>(),City=new Dictionary<string,string>(),Trophy=new Dictionary<string,string>();
+        // City packs can target a venue instead of a team. The two ID spaces overlap.
+        internal readonly Dictionary<string,string> CityByStadium=new Dictionary<string,string>();
         internal readonly HashSet<string> LegacyTrophy=new HashSet<string>();internal int Missing,Invalid;
     }
     internal static Index Scan(string root,Action<string> progress){
@@ -59,7 +61,7 @@ internal static class Pictures {
                 string group=m.Groups[1].Value.ToLowerInvariant(),id=m.Groups[2].Value,kind=m.Groups[3].Value.ToLowerInvariant();Dictionary<string,string> table=null;
                 if(group=="comp"&&kind=="trophy"){long v;if(long.TryParse(id,out v)&&v>7)table=ix.Trophy;}
                 else if(group=="continent"&&kind=="logo"){if(File.Exists(cfg+".fmet-original"))ix.LegacyTrophy.Add(id);continue;}
-                else if(cityPack&&(group=="club"||group=="team"||group=="stadium")&&(kind=="background"||kind=="city"||kind=="stadium"))table=ix.City;
+                else if(cityPack&&(group=="club"||group=="team"||group=="stadium")&&(kind=="background"||kind=="city"||kind=="stadium"))table=group=="stadium"?ix.CityByStadium:ix.City;
                 else if(group=="stadium" && (kind=="background"||kind=="stadium"||kind=="city"))table=kind=="background"?ix.Outside:ix.Inside;
                 else if((group=="team"||group=="club")&&(kind=="stadium"||kind=="background"||kind=="city"))table=kind=="stadium"?ix.Club:ix.City;
                 if(table==null||table.ContainsKey(id))continue;string img=Photo(d,row[0],ref fallback);if(img==null){ix.Missing++;continue;}table.Add(id,img);
@@ -128,7 +130,7 @@ internal static class Pictures {
     }
     static int Generate(string root,string pack,int cat,Index ix,Action<string> progress,ref int bad){
         string folder=Path.Combine(root,Names[cat]),cfg=Path.Combine(folder,"config.xml"),dir=Path.Combine(folder,Data);
-        bool has=cat==0?ix.Inside.Count+ix.Outside.Count+ix.Club.Count>0:cat==1?ix.City.Count>0:ix.Trophy.Count>0;
+        bool has=cat==0?ix.Inside.Count+ix.Outside.Count+ix.Club.Count>0:cat==1?ix.City.Count+ix.CityByStadium.Count>0:ix.Trophy.Count>0;
         bool migrate=!has&&File.Exists(cfg)&&File.Exists(Path.Combine(dir,"current.sha256"))&&!File.Exists(Path.Combine(dir,"local-config.sha256"));
         if(!has&&!migrate&&(cat==2||File.Exists(cfg)))return 0;
         Directory.CreateDirectory(folder);Ensure(dir);var cache=new Dictionary<string,string>(C);int count=0;string tmp=Path.Combine(dir,Guid.NewGuid().ToString("N")+".tmp");var referenced=new HashSet<string>(C);
@@ -144,7 +146,8 @@ internal static class Pictures {
                 else {
                     string ph=UserPackage.Placeholder(dir);int j=0;
                     foreach(string ln in UserPackage.TeamRows()){string[] ids=ln.Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);if(ids.Length!=4||!Numeric.IsMatch(ids[0]))throw new InvalidDataException("Invalid club mapping data.");
-                        string src=cat==0?Source(ix.Inside,ids[1])??Source(ix.Outside,ids[1])??Source(ix.Club,ids[2])??Source(ix.Club,ids[0]):Source(ix.City,ids[2])??Source(ix.City,ids[0]);
+                        string src=cat==0?Source(ix.Inside,ids[1])??Source(ix.Outside,ids[1])??Source(ix.Club,ids[2])??Source(ix.Club,ids[0])
+                            :Source(ix.City,ids[2])??Source(ix.City,ids[0])??Source(ix.CityByStadium,ids[1]);
                         string pic=Map(src,dir,cache,false,ref bad);if(pic!=null)count++;row(pic??ph,"graphics/pictures/team/"+ids[0]+"/kits/"+(cat==0?"fmetstadium":"fmetcity"));
                         if(++j%10000==0)progress((cat==0?"Stadiums: ":"Cities: ")+j.ToString("N0")+" club records checked...");
                     }
