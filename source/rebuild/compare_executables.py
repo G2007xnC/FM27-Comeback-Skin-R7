@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statically check R7.3's complete PE after neutralizing only its timestamp and compiler-generated module ID."""
+"""Statically check R7.4's complete PE after neutralizing only its timestamp and compiler-generated module ID."""
 import argparse
 import hashlib
 import json
@@ -22,7 +22,7 @@ def sha(b):
 
 def read_pe(path, expected_size):
     if path.stat().st_size != expected_size:
-        fail("Unexpected R7.3 executable size.")
+        fail("Unexpected R7.4 executable size.")
     return path.read_bytes()
 
 
@@ -94,18 +94,18 @@ def normalized(data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--rebuilt", required=True, type=Path, help="installer compiled in original ordinal resource order")
-    ap.add_argument("--released", type=Path, help="optional released R7.3 installer EXE for a direct byte comparison")
+    ap.add_argument("--released", type=Path, help="optional released R7.4 installer EXE for a direct byte comparison")
     args = ap.parse_args()
     values = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     try:
         rebuilt = read_pe(args.rebuilt, values["installer_bytes"])
         b, fields = normalized(rebuilt)
         if sha(b) != values["normalized_sha256"]:
-            fail("Remaining bytes differ from R7.3. Check compiler, sources, payloads, and resource order.")
+            fail("Remaining bytes differ from R7.4. Check compiler, sources, payloads, and resource order.")
         if args.released:
             released = read_pe(args.released, values["installer_bytes"])
             if sha(released) != values["installer_sha256"]:
-                fail("The comparison EXE does not match the published R7.3 release SHA-256.")
+                fail("The comparison EXE does not match the published R7.4 release SHA-256.")
             a, other_fields = normalized(released)
             if a != b or fields != other_fields:
                 fail("Direct normalized byte comparison failed.")
