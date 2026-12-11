@@ -2,14 +2,6 @@
 
 An English installer and a complete copy of the 14 skin files for **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/).
 
-## R7.4 changes
-
-- Restore the full pre-match width and team selection controls when the game opens the tactics route during preparation. Regular tactics and the live match keep their existing layout.
-- Match stadium cities across 25 game languages and additional Chinese names. Use the venue to separate cities with the same name when the pair is unique.
-- Keep team and stadium IDs separate when setting up city picture packs. Use the new installer to regenerate affected mappings.
-
-[Technical details and verification limits](source/skin-build/README.md#what-the-patch-changes) · [Installer tests](source/rebuild/verification.md). Tests ran offline. In-game transitions and rendering remain unverified.
-
 ## Install
 
 | R7.4 download | Contents |
