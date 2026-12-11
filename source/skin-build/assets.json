@@ -6,7 +6,9 @@
     "r4": "76998d2e4bdb51333269672637239a702097d116cbe405c50acbdd5d8ee7cf59",
     "r5": "a75a24e366c3ce157bc361f4eccec734540151bd1095951a4fb053f045ced1bd",
     "r7": "75716461619c0de53b1f02bea25ed7eea164d3d1bd019923ebec9d9d485c3450",
-    "r7_1": "8244b1ad898a359f3a238a2abba293bab02e219e69bc612a0904e63750b224a4"
+    "r7_1": "8244b1ad898a359f3a238a2abba293bab02e219e69bc612a0904e63750b224a4",
+    "r7_1_header": "fb072c55833b6c4b38f7e3f576bc0a2acca7885b67e39558797596f8cd198906",
+    "r7_2": "8e71e02372965145189c1a261a0563e8053c5275eaffb8b4281f6765d6d774e7"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/catalog.hash",
@@ -15,7 +17,9 @@
     "r4": "5c3a3fb03e3932e0c1280fbede158650cdce358c71ad84798d7c392daf88e73d",
     "r5": "4ad430060a456f1d3314807598be76f4c81398b5d75af2b0e7b0b85065e97888",
     "r7": "cb4de63a99cfa3d41f1097e13a2843a968a934a0245123ff047135cee9c0f05b",
-    "r7_1": "ddd2b4d5e20d0ca676c1b2f73266f1739c7602f76efd443f63d7e9f6fab5cf4c"
+    "r7_1": "ddd2b4d5e20d0ca676c1b2f73266f1739c7602f76efd443f63d7e9f6fab5cf4c",
+    "r7_1_header": "09d8f97192760113b169c3914e59a1a9eb3c585fe5eaef1ebaf94d974e2571ff",
+    "r7_2": "ba61cee922cced5ff6b87bdf324f32ec82bffa9e5eb43fadc6cfcba3477b335a"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/gamemodules_assets_gameworld.bundle",
@@ -24,7 +28,9 @@
     "r4": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
     "r5": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
     "r7": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
-    "r7_1": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49"
+    "r7_1": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_1_header": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_2": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/gamemodules_assets_gameworldmatch.bundle",
@@ -33,7 +39,9 @@
     "r4": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
     "r5": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
     "r7": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
-    "r7_1": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d"
+    "r7_1": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_1_header": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_2": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-globalnavigation_assets_all.bundle",
@@ -42,7 +50,9 @@
     "r4": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
     "r5": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
     "r7": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
-    "r7_1": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0"
+    "r7_1": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_1_header": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_2": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-panelids_assets_all.bundle",
@@ -51,7 +61,9 @@
     "r4": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
     "r5": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
     "r7": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
-    "r7_1": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690"
+    "r7_1": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_1_header": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_2": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-styles_assets_common.bundle",
@@ -60,7 +72,9 @@
     "r4": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
     "r5": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
     "r7": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
-    "r7_1": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a"
+    "r7_1": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_1_header": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_2": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-styles_assets_default.bundle",
@@ -69,7 +83,9 @@
     "r4": "eeaa5608eac2a014c11c55c12aa6aea283a0fa0838fee193d6a033556728c88c",
     "r5": "b3c3aef14b563ee7ad80f84f3ad4f766dc097c9ea05f4a4517c6fb151f74550a",
     "r7": "b3c3aef14b563ee7ad80f84f3ad4f766dc097c9ea05f4a4517c6fb151f74550a",
-    "r7_1": "b3c3aef14b563ee7ad80f84f3ad4f766dc097c9ea05f4a4517c6fb151f74550a"
+    "r7_1": "b3c3aef14b563ee7ad80f84f3ad4f766dc097c9ea05f4a4517c6fb151f74550a",
+    "r7_1_header": "cb4825fa7a5e6e2e6089470a3fc26ab1fabc51e18a316e36666b104be5a9c502",
+    "r7_2": "f5b8c6e3090673af5e4bf2e007e26945d1eeb11f621d42f4ef4d4d230f66a6bd"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tablefactories_assets_all.bundle",
@@ -78,7 +94,9 @@
     "r4": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
     "r5": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
     "r7": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
-    "r7_1": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd"
+    "r7_1": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_1_header": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_2": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tableviews_assets_all.bundle",
@@ -87,7 +105,9 @@
     "r4": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
     "r5": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
     "r7": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
-    "r7_1": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc"
+    "r7_1": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_1_header": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_2": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tileslayouts_assets_all.bundle",
@@ -96,7 +116,9 @@
     "r4": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
     "r5": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
     "r7": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
-    "r7_1": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c"
+    "r7_1": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_1_header": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_2": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_gameworldvisualtreeassetpreload.bundle",
@@ -105,7 +127,9 @@
     "r4": "7fa23b68d54496c2ed2db954a00e44fb4fa38e6405be0690109de61a06d73fac",
     "r5": "7fa23b68d54496c2ed2db954a00e44fb4fa38e6405be0690109de61a06d73fac",
     "r7": "231a709def2505f45bde686f029d7615db84cb6df079b807efa27a8e4d18f2e7",
-    "r7_1": "c4cb149bf4cfd1d54e74add06b898a1e43c4893519eb1cf7fa20f4bbef0943df"
+    "r7_1": "c4cb149bf4cfd1d54e74add06b898a1e43c4893519eb1cf7fa20f4bbef0943df",
+    "r7_1_header": "c4cb149bf4cfd1d54e74add06b898a1e43c4893519eb1cf7fa20f4bbef0943df",
+    "r7_2": "c4cb149bf4cfd1d54e74add06b898a1e43c4893519eb1cf7fa20f4bbef0943df"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_globalvisualtreeassetpreload.bundle",
@@ -114,7 +138,9 @@
     "r4": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec",
     "r5": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec",
     "r7": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec",
-    "r7_1": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec"
+    "r7_1": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec",
+    "r7_1_header": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec",
+    "r7_2": "e49f83c7cf90413c2913f5627dd394ba6e97b5e498b3f1634134811622859fec"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_matchvisualtreeassetpreload.bundle",
@@ -123,6 +149,8 @@
     "r4": "9131d0858db8b666a08d1b634a955d2baf4f57c77bef7da593aa0645d781e875",
     "r5": "9131d0858db8b666a08d1b634a955d2baf4f57c77bef7da593aa0645d781e875",
     "r7": "9131d0858db8b666a08d1b634a955d2baf4f57c77bef7da593aa0645d781e875",
-    "r7_1": "a5f3a9ae4b28a9c8a0044cb3a5b6fff194cc5c8bf6a20b7cdeef08752ffe9bf7"
+    "r7_1": "a5f3a9ae4b28a9c8a0044cb3a5b6fff194cc5c8bf6a20b7cdeef08752ffe9bf7",
+    "r7_1_header": "a5f3a9ae4b28a9c8a0044cb3a5b6fff194cc5c8bf6a20b7cdeef08752ffe9bf7",
+    "r7_2": "a5f3a9ae4b28a9c8a0044cb3a5b6fff194cc5c8bf6a20b7cdeef08752ffe9bf7"
   }
 ]

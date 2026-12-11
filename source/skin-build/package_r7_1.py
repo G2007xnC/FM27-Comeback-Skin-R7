@@ -7,7 +7,6 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = "FM27-Comeback-Skin-27.2.0-R7.1.zip"
 
 
 def package(output):
@@ -24,11 +23,15 @@ def package(output):
         raise ValueError("Expected 14 unique R7.1 files")
     if any(not path.startswith("fm_Data/") for path in entries):
         raise ValueError("Unexpected game path")
+    write_package(output, entries)
+
+
+def write_package(output, entries):
     # Keep attribution with the download without copying unrelated files into the game.
     notice = (ROOT / "THIRD_PARTY_NOTICE.md").read_text("utf-8").encode("utf-8")
     license_data = (ROOT / "licenses/Archivo-OFL-1.1.txt").read_bytes()
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        archive = Path(tmp) / NAME
+        archive = Path(tmp) / "package.zip"
         with ZipFile(archive, "w") as z:
             z.comment = notice + b"\n\n" + license_data
             for name, data in sorted(entries.items()):
