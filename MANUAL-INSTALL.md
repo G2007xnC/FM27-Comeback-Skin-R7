@@ -1,4 +1,4 @@
-# Install or restore R7.2
+# Install or restore R7.3
 
 For Football Manager 27.2.0 on Windows Steam. The full package includes two catalogs and twelve bundles.
 
