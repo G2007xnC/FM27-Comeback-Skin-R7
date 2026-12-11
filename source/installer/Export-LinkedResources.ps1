@@ -10,8 +10,10 @@ $archivePath = (Resolve-Path -LiteralPath $Archive).ProviderPath
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($NewDirectory)
 if ([IO.File]::Exists($out) -or [IO.Directory]::Exists($out)) { throw 'Choose a new output directory.' }
 if (!(Test-Path -LiteralPath ([IO.Path]::GetDirectoryName($out)) -PathType Container)) { throw 'Output parent does not exist.' }
-if ((Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash -ne '73a9f99dd1b1f544a55acb3d5766daf1839310148ca4eea094072eba2a81eab0') {
-    throw 'The archive is not the frozen R7 installer.'
+$metadataPath = Join-Path $PSScriptRoot '../rebuild/expected.json'
+$release = Get-Content -Raw -LiteralPath $metadataPath | ConvertFrom-Json
+if ((Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash -ne $release.release_zip_sha256) {
+    throw 'The archive is not the released R7.1 installer.'
 }
 
 # Read the PE metadata as bytes. Do not execute the program or load it as an assembly.
@@ -28,7 +30,7 @@ try {
             $metadata = [Reflection.Metadata.PEReaderExtensions]::GetMetadataReader($pe)
             $resources = $pe.PEHeaders.CorHeader.ResourcesDirectory
             $data = $pe.GetSectionData($resources.RelativeVirtualAddress)
-            $expected = @('blank','team','license') + @(0..13 | ForEach-Object { "g${_}_0" }) + @('g0_1','g1_1','g3_1','g6_1','g7_1','g11_1')
+            $expected = @($release.payload.PSObject.Properties.Name)
             $found = [Collections.Generic.Dictionary[string,byte[]]]::new([StringComparer]::Ordinal)
             foreach ($h in $metadata.ManifestResources) {
                 $r = $metadata.GetManifestResource($h)

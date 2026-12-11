@@ -10,8 +10,19 @@ using System.Drawing;
 using Microsoft.Win32;
 
 internal sealed class Entry {
-    internal readonly string Path, Skin, Stock, Prior, Previous, R3, R4, R5, R6;
-    internal Entry(string p,string s,string v,string o,string previous,string r3,string r4,string r5,string r6) {Path=p;Skin=s;Stock=v;Prior=o;Previous=previous;R3=r3;R4=r4;R5=r5;R6=r6;}
+    internal readonly string Path, Skin, Stock;
+    private readonly string[] earlier;
+
+    internal Entry(string path, string skin, string stock, params string[] previousHashes) {
+        Path = path;
+        Skin = skin;
+        Stock = stock;
+        earlier = previousHashes;
+    }
+
+    internal bool Recognizes(string hash) {
+        return hash == Stock || hash == Skin || Array.IndexOf(earlier, hash) >= 0;
+    }
 }
 internal static class Installer {
     internal const string GameHash="0f9e23144b3f79d28641a21090781c80960f9921e078ecc466850778a00c4547";
@@ -56,7 +67,7 @@ internal static class Installer {
 
             before[i]=Hash(dst);
             if(before[i]!=want){
-                if(before[i]!=e.Stock && before[i]!=e.Skin && before[i]!=e.Prior && before[i]!=e.Previous && before[i]!=e.R3 && before[i]!=e.R4 && before[i]!=e.R5 && before[i]!=e.R6)
+                if(!e.Recognizes(before[i]))
                     throw new IOException("This game file belongs to another build or mod. Back up that mod and restore its original files first.\n"+e.Path);
                 changes.Add(i);
             }
