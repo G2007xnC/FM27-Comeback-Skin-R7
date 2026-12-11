@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $framework = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
-$out = Join-Path ([IO.Path]::GetTempPath()) ('R74-' + [Guid]::NewGuid().ToString('N'))
+$out = Join-Path ([IO.Path]::GetTempPath()) ('R75-' + [Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($out)
 Write-Output "Test files are in $out"
 $sources = @((Join-Path $PSScriptRoot 'PictureCases.cs'),(Join-Path $PSScriptRoot '../installer/Pictures.cs'))

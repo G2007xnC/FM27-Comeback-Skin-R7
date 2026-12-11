@@ -1,7 +1,7 @@
 {
-  "release": "FM27 Comeback Skin R7.4 for Windows Steam 27.2.0",
-  "catalog_sha256": "781dcb97bf83888453ec899edb91d8ed2b097b8450a02b453d9bcfacfb7348a3",
-  "plans_sha256": "ded09861c9b1fb7126b409fe5a039732c8d2fc16ae1e58b770aadc65e50c460e",
+  "release": "FM27 Comeback Skin R7.5 for Windows Steam 27.2.0",
+  "catalog_sha256": "d0b0acee992a48ebc9a7adc953a490ef75682a0a58518025d3a28ce78ad478e5",
+  "plans_sha256": "b379854b36918cfea884ee59cb4fd0805fa59a0bbed45a9f1a4a8240f1c3b9d9",
   "aux_inputs": {
     "team_map.txt": "8704322f24bdab086f2988407d90ed7295327552ba0e497baa61383962ae387f",
     "fmet_city_none.png": "0237a516d9c0e4f6c1468fff20fb4e03e5b1ae1641c798b725aef3e242a685f2",
@@ -18,32 +18,36 @@
       "sha256": "76b99cae07b17f26343449fda321fea59d824bce8ad3236eefb698bb0c414bc6"
     },
     "g0_1": {
-      "bytes": 471,
-      "sha256": "fc562a0e861794ee206d720b86fcaa89b52f44cb811136e9d1d6f0d8bae72545"
+      "bytes": 472,
+      "sha256": "56cbd832632e795413c7e9c93ae158fb364680dcae5eca59d0e252cfbcb251c3"
     },
     "g10_0": {
       "bytes": 932994,
       "sha256": "b8410bf6a5f0b9acd3f9a6207c384878ad84cf42a7e5565489d5be184992b26f"
     },
     "g11_0": {
-      "bytes": 7829110,
-      "sha256": "e52dba26d958271c1a504963ab70a0f87eb49b774d2c1940d015a9d1e56f63f6"
+      "bytes": 8064570,
+      "sha256": "bd49d5fdd0cf8187cefafb638e257dc1e50e9e9822bf06e57e28aef440442eeb"
     },
     "g11_1": {
-      "bytes": 6454295,
-      "sha256": "88ba49066331d016864ccc56adfab282808847d34e34c9c82e7ba5847b62b2d2"
+      "bytes": 6229966,
+      "sha256": "fc377012dd03ef2ae9bee3c61d4d5e192cbdb7a64764121c102cf256e8964e9a"
     },
     "g12_0": {
-      "bytes": 3770103,
-      "sha256": "fc801280e64b7336e5d03e69c87c00db901677500194d8ccd1f49c46e93329a8"
+      "bytes": 3219530,
+      "sha256": "9854499f6edb7d8d08d8059779383356563ce5b400f4d176a78ddf65526e18fa"
+    },
+    "g12_1": {
+      "bytes": 2367902,
+      "sha256": "8967d15eea1ec91d709dd91d3b9fc6b34637728079d35098d8782c87cc26fbce"
     },
     "g13_0": {
-      "bytes": 445003,
-      "sha256": "bdc43d53ffcf075c0229609e999ee6870bcd78584be2bc0a5b973e90af4b8be7"
+      "bytes": 444976,
+      "sha256": "dba2c3d4514516f22f1a5a4991edfb6bcd80a57b61711dca25b2837c37116386"
     },
     "g13_1": {
-      "bytes": 301471,
-      "sha256": "a5997cebebe5a18d70325acbc32764ecd6927ff572ecd4b569667702a9a3d8bc"
+      "bytes": 301222,
+      "sha256": "e97c545a0e96f9e51793572d4d16b2d6a8223349188aaf02585530e28bd4ec37"
     },
     "g1_0": {
       "bytes": 53,
@@ -51,7 +55,7 @@
     },
     "g1_1": {
       "bytes": 53,
-      "sha256": "10f3937a4540624a31f63b8a1b6b23372c080fe9032d4169a30c0c90587736c1"
+      "sha256": "53e792e1d275b42a157af63e634e4f2b0b57c15f33af6bffffb414260ba98e3b"
     },
     "g2_0": {
       "bytes": 58947,
@@ -82,12 +86,12 @@
       "sha256": "cd0e7ce2f6a71703828655e049977bf5cdd8bb072c46c799971e4c1e99ccffdc"
     },
     "g7_0": {
-      "bytes": 10750513,
-      "sha256": "e92a54ec4dace50a817c0705aef55204845cd37179bee0feb1142b250386d7c2"
+      "bytes": 10750398,
+      "sha256": "c0cbc010a9074226efcc7f0dae66e5b3ab0f9ce3e3b120e0c1609ec99846270c"
     },
     "g7_1": {
-      "bytes": 758818,
-      "sha256": "ee6f0720671063b3433a9ee0f96f2d459ac9e2d6f213d5122b04464475db98ac"
+      "bytes": 740853,
+      "sha256": "cdeb030293b42d2e52a7f0ff87d40257eb87e34b00c1f8f3d9ecea0ed6d9499b"
     },
     "g8_0": {
       "bytes": 186700,
@@ -107,16 +111,16 @@
     }
   },
   "lf_source_sha256": {
-    "Plans.cs": "ded09861c9b1fb7126b409fe5a039732c8d2fc16ae1e58b770aadc65e50c460e",
-    "Files.cs": "781dcb97bf83888453ec899edb91d8ed2b097b8450a02b453d9bcfacfb7348a3"
+    "Plans.cs": "b379854b36918cfea884ee59cb4fd0805fa59a0bbed45a9f1a4a8240f1c3b9d9",
+    "Files.cs": "d0b0acee992a48ebc9a7adc953a490ef75682a0a58518025d3a28ce78ad478e5"
   },
   "build_environment": {
     "python": "3.12.14",
     "zlib": "1.3.2",
     "git": "git version 2.55.0.windows.5"
   },
-  "installer_bytes": 34152960,
-  "installer_sha256": "83a15f0749e5a296b8f47b14b9f0d55b1284640e55b862b6ed15b398b87961b0",
-  "release_zip_sha256": "5760c5016368a0028be894e3be647baa1c428cc946b8125de0570bff0c56f62c",
-  "normalized_sha256": "0372b1b1e129044266e43805357440f726ac279a817f7f6fd012a6d9147375c9"
+  "installer_bytes": 35965952,
+  "installer_sha256": "e0d444b484022fa14d987453bd666eb10c5bda610571dc5e6694555af8a0b4e5",
+  "release_zip_sha256": "42029123175e07d474078970b4eeb11058a1a2b46c906fd8508903ad6b575016",
+  "normalized_sha256": "b813def4a69c8a5b50f66182f5098d14025788ef77363cdf44572dbbf12e5dae"
 }
