@@ -1,12 +1,13 @@
-# R7 source correspondence results
+# R7.1 installer verification
 
-| Check | Observed result |
-|---|---|
-| Target | R7 English installer, 32,026,624 bytes. Released EXE SHA-256 `e52459d19b88701123b25ea0c98cc1e49e3cc6e39c3182f82c4a04ff5d9e6bc5`. |
-| Fresh payload construction | Read 14 local stock asset copies, 14 published R7 skin assets, the original mapping data, placeholders and font notice. The generated plans matched the published source. All 23 compressed streams matched the release's recorded sizes and SHA-256 values. The released EXE was not an input to construction. Stock bytes were checked against the catalog and were not freshly downloaded during this test. |
-| Static method comparison | A prior comparison using the release's embedded streams found 98 matching managed method-definition rows on name, signature blob and method flags. All 97 complete methods with managed bodies matched byte for byte. All 23 named data streams also matched. |
-| Build from independently regenerated streams | Compiled the seven released C# files linking streams in ordinal order. The newly built EXE was 32,026,624 bytes. After normalizing the timestamp and two representations of the same compiler-generated MVID, the complete file matched the release. The normalized SHA-256 was `037c6468f6883aa481145faf9d4018063eac7d1e9ab13aad7c16c5ca3d684eef`. |
-| Direct byte comparison | In the fresh end-to-end run, 47 bytes differed, all in the three identified fields. No other bytes differed. In a separate build, 49 bytes differed in those same fields. The number varies with the generated ID and build time. |
-| Failure checks | A second attempt to write an existing output directory was refused. A one-byte change in a payload prevented compilation. A one-byte change outside the normalized PE fields failed executable verification. |
+The release ZIP contains one entry, `ComebackSkinSetup.exe`. Its file version is `7.1.0.0`, and its product version is `R7.1`.
 
-The installers were neither executed nor loaded as .NET assemblies for these checks. No file was uploaded. Antivirus detection names, counts and vendor rationales are outside the scope of source correspondence.
+| Artifact | SHA-256 |
+| --- | --- |
+| Installer ZIP | `6229578a3d58048eda4355cac9323e12cc907af1e28b985a6e734810d7c4646d` |
+| Released EXE | `dc90a3f1a7afeb409ada1eed483c8b162239190ec3ba20e0ec6fac2eb2fa521b` |
+| EXE with compiler timestamp and module identifier fields normalized | `6d828aeba8e899914dd131d26bee96b4ce26b1ad9557ce645d7739d88f337761` |
+
+An independent build regenerated all 24 embedded resources and compiled the same source. The normalized bytes of the two 32,235,520-byte executables matched. All 24 streams extracted from the released ZIP matched the expected sizes and hashes.
+
+The installer routines from the EXE extracted from the ZIP were exercised in a disposable game directory. Stock 27.2.0, original R7 and the first R7 patch each installed all 14 expected R7.1 files. Restoration returned all 14 stock hashes. Repeating installation or restoration wrote zero files. An unknown game-file hash was rejected. A separate picture-pack fixture mapped a trophy and restored all three mapping sets.

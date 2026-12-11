@@ -13,7 +13,7 @@ if (Test-Path -LiteralPath $out) { throw 'Choose a new output directory. No outp
 $metadata = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'expected.json') | ConvertFrom-Json
 $props = @($metadata.payload.PSObject.Properties)
 $files = @(Get-ChildItem -LiteralPath $payload -Force)
-if ($props.Count -ne 23 -or $files.Count -ne 23) { throw 'Expected exactly 23 payload files.' }
+if ($props.Count -lt 17 -or $files.Count -ne $props.Count) { throw 'Payload inventory does not match expected.json.' }
 $names = [string[]]@($props | ForEach-Object { $_.Name })
 [Array]::Sort($names,[StringComparer]::Ordinal)
 foreach ($key in $names) {

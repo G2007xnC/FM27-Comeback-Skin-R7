@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild and hash-check R7's 23 resource streams from user-supplied files. No installer is read or run."""
+"""Rebuild and hash-check R7.1's resource streams from user-supplied files. No installer is read or run."""
 import argparse
 import base64
 import hashlib
@@ -23,7 +23,7 @@ def digest(data):
 def checked(path, expected, label):
     data = path.read_bytes()
     if digest(data) != expected:
-        raise ValueError(f"{label} does not match R7's recorded SHA-256.")
+        raise ValueError(f"{label} does not match R7.1's recorded SHA-256.")
     return data
 
 
@@ -85,13 +85,13 @@ def reconstruct(args):
     def normalized(name):
         data = (src / name).read_bytes().replace(b"\r\n", b"\n")
         if digest(data) != expected["lf_source_sha256"][name]:
-            raise ValueError(f"{name} does not match the published R7 source.")
+            raise ValueError(f"{name} does not match the published R7.1 source.")
         return data.decode("ascii")
     cat = normalized("Files.cs")
     ref_plans = normalized("Plans.cs")
-    rows = re.findall(r'new Entry\(@"([^"]+)",((?:"[0-9a-f]*",?){8})\)', cat)
+    rows = re.findall(r'new Entry\(@"([^"]+)",((?:"[0-9a-f]*",?){10})\)', cat)
     if len(rows) != 14:
-        raise ValueError("Expected 14 entries in the R7 catalog.")
+        raise ValueError("Expected 14 entries in the R7.1 catalog.")
     aux = expected["aux_inputs"]
     mapping = checked(args.club_data / "team_map.txt", aux["team_map.txt"], "Team mapping")
     blank = checked(args.club_data / "fmet_city_none.png", aux["fmet_city_none.png"], "City placeholder")
@@ -121,7 +121,7 @@ def reconstruct(args):
         rows_csharp = ",".join("new int[]{" + ",".join(map(str, row)) + "}" for row in plans)
         generated = "internal static class Plans{internal static readonly int[][] Rows={" + rows_csharp + "};}"
         if generated != ref_plans:
-            raise ValueError(f"Plans.cs mismatch with zlib {zlib.ZLIB_RUNTIME_VERSION}. For exact R7 compression use classic zlib (tested with CPython 3.12.14 / zlib 1.3.2) and the documented Git version.")
+            raise ValueError(f"Plans.cs mismatch with zlib {zlib.ZLIB_RUNTIME_VERSION}. Use the Python, zlib and Git versions recorded in expected.json.")
         result = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p.read_bytes())} for p in records.iterdir()}
         if result != expected["payload"]:
             bad = sorted(k for k in set(result) | set(expected["payload"]) if result.get(k) != expected["payload"].get(k))
@@ -134,7 +134,7 @@ def reconstruct(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stock", required=True, type=Path, help="directory containing the stock 27.2.0 fm_Data tree")
-    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7 fm_Data tree")
+    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.1 fm_Data tree")
     ap.add_argument("--club-data", required=True, type=Path, help="original clubpics directory")
     ap.add_argument("--font-license", required=True, type=Path, help="original Archivo font license file")
     ap.add_argument("--installer-source", type=Path, default=HERE.parent / "installer", help="published installer C# directory")
@@ -144,7 +144,7 @@ def main():
         n = reconstruct(args)
     except (OSError, ValueError, zlib.error, subprocess.SubprocessError) as e:
         ap.exit(1, f"ERROR: {e}\n")
-    print(f"PASS: 14 stock and 14 skin inputs verified. Reconstructed {n}/23 matching streams and the published Plans.cs.")
+    print(f"PASS: 14 stock and 14 skin inputs verified. Reconstructed {n} matching streams and the published Plans.cs.")
 
 
 if __name__ == "__main__":
