@@ -1,4 +1,4 @@
-# Build the R7.1 English installer
+# Build the R7.2 English installer
 
 Run from the repository root. Supply a stock Windows Steam FM27 27.2.0 tree with the 14 original files, the released `skin/` directory and the original 1.9.6 `clubpics/` directory containing its team mapping and two placeholders. Use new output directories under an existing parent.
 
@@ -10,6 +10,6 @@ python source/rebuild/rebuild_payloads.py --stock ../stock --skin ./skin --club-
 python source/rebuild/compare_executables.py --rebuilt ../compiled/ComebackSkinSetup.exe
 ```
 
-The first step verifies the inputs, regenerates 24 compressed resources and checks the plans and hashes. The second step compiles and links those resources. The verifier compares all remaining bytes after normalizing the compiler timestamp and module identifier fields. For a direct comparison, add `--released` followed by the path to the EXE extracted from the official R7.1 installer ZIP. To distribute an installer ZIP, archive only `ComebackSkinSetup.exe` at the ZIP root.
+The first step verifies the inputs, regenerates 24 compressed resources and checks the plans and hashes. The second step compiles and links those resources. The verifier compares all remaining bytes after normalizing the compiler timestamp and module identifier fields. For a direct comparison, add `--released` followed by the path to the EXE extracted from the official R7.2 installer ZIP. To distribute an installer ZIP, archive only `ComebackSkinSetup.exe` at the ZIP root.
 
 See [verification results](verification.md) and [expected.json](expected.json) for the release identifiers.

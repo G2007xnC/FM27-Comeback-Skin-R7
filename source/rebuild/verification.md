@@ -1,13 +1,13 @@
-# R7.1 installer verification
+# R7.2 installer verification
 
-The release ZIP contains one entry, `ComebackSkinSetup.exe`. Its file version is `7.1.0.0`, and its product version is `R7.1`.
+The release ZIP contains one entry, `ComebackSkinSetup.exe`. Its file version is `7.2.0.0`, and its product version is `R7.2`.
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Installer ZIP | `6229578a3d58048eda4355cac9323e12cc907af1e28b985a6e734810d7c4646d` |
-| Released EXE | `dc90a3f1a7afeb409ada1eed483c8b162239190ec3ba20e0ec6fac2eb2fa521b` |
-| EXE with compiler timestamp and module identifier fields normalized | `6d828aeba8e899914dd131d26bee96b4ce26b1ad9557ce645d7739d88f337761` |
+| Installer ZIP | `320634b55a19c19dae6b01a951ea7db730e69ea8e84cce97af787a97328780ee` |
+| Released EXE | `d111398624041d946fec4052b661094a4d4c6faeccd883416a4db5c1ff6037cd` |
+| EXE with compiler timestamp and module identifier fields normalized | `d2438068af0a62cc8b2b6ee184ae8f3fdf20c8a2f97bb61a211aeb067c4936c9` |
 
-An independent build regenerated all 24 embedded resources and compiled the same source. The normalized bytes of the two 32,235,520-byte executables matched. All 24 streams extracted from the released ZIP matched the expected sizes and hashes.
+An independent build regenerated all 24 embedded resources and compiled the same source. The normalized bytes of the two 32,237,056-byte executables matched. All 24 streams extracted from the released ZIP matched the expected sizes and hashes.
 
-The installer routines from the EXE extracted from the ZIP were exercised in a disposable game directory. Stock 27.2.0, original R7 and the first R7 patch each installed all 14 expected R7.1 files. Restoration returned all 14 stock hashes. Repeating installation or restoration wrote zero files. An unknown game-file hash was rejected. A separate picture-pack fixture mapped a trophy and restored all three mapping sets.
+The installer routines from the EXE extracted from the ZIP were exercised in a disposable game directory. Stock 27.2.0, original R7, the first R7 patch, R7.1 and R7.1 with the player header patch each installed all 14 expected R7.2 files. Restoration returned all 14 stock hashes. Repeating installation or restoration wrote zero files. An unknown game-file hash was rejected. A separate picture-pack fixture mapped a trophy and restored all three mapping sets.

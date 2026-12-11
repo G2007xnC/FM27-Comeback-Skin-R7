@@ -1,7 +1,7 @@
 {
-  "release": "FM27 Comeback Skin R7.1 for Windows Steam 27.2.0",
-  "catalog_sha256": "3274f525dca8c051b66022855e6a0601e3a8c87205d16cd3dcfd4eef4472b8f5",
-  "plans_sha256": "9f084affc7b74d8ab15f3ae4ec8a6a0272376a57697325a5855addd8fcdce00d",
+  "release": "FM27 Comeback Skin R7.2 for Windows Steam 27.2.0",
+  "catalog_sha256": "ed1be3281ce0d2caab450cb843a994be44ca956908743307957046cb41ef2a28",
+  "plans_sha256": "80f5423a86429c68b902b52f6121046cde5124f84d837f00fc02a69871823563",
   "aux_inputs": {
     "team_map.txt": "8704322f24bdab086f2988407d90ed7295327552ba0e497baa61383962ae387f",
     "fmet_city_none.png": "0237a516d9c0e4f6c1468fff20fb4e03e5b1ae1641c798b725aef3e242a685f2",
@@ -18,8 +18,8 @@
       "sha256": "76b99cae07b17f26343449fda321fea59d824bce8ad3236eefb698bb0c414bc6"
     },
     "g0_1": {
-      "bytes": 472,
-      "sha256": "2c09090edf6577ed4900307e6b0984d288007c15594c2b07dd81a3d54a7a29db"
+      "bytes": 471,
+      "sha256": "ce0a926d9cca3696bd449b98c1accfac147b0867ee815398bbcdf79e9dc102fa"
     },
     "g10_0": {
       "bytes": 932994,
@@ -51,7 +51,7 @@
     },
     "g1_1": {
       "bytes": 53,
-      "sha256": "f702acb9209b209db010458e423f41a4d9e15d821d86c21141effcd6490de9c6"
+      "sha256": "989ff2e640c7ff406e38e5cd3c8fc6ea9b62327e86e659df8217782467627104"
     },
     "g2_0": {
       "bytes": 58947,
@@ -82,12 +82,12 @@
       "sha256": "cd0e7ce2f6a71703828655e049977bf5cdd8bb072c46c799971e4c1e99ccffdc"
     },
     "g7_0": {
-      "bytes": 8828239,
-      "sha256": "3d35df66f1bb817a84c7b307735b961c0b4a880020b8c694a3138948c582146e"
+      "bytes": 8828173,
+      "sha256": "cbf5e5854fb83eadd931ad2830f51bffba53fc207052614bb0af9653daab0ae2"
     },
     "g7_1": {
-      "bytes": 759909,
-      "sha256": "3cf7664d79d57618055cfd55f98011f86b7e789bdbfe4d4bf73b7f8f5fa3e99f"
+      "bytes": 760207,
+      "sha256": "10fdcfeca14f4af2faa01c9eb559acbf8836e354c551609e58f65ee5054976f7"
     },
     "g8_0": {
       "bytes": 186700,
@@ -107,16 +107,16 @@
     }
   },
   "lf_source_sha256": {
-    "Plans.cs": "9f084affc7b74d8ab15f3ae4ec8a6a0272376a57697325a5855addd8fcdce00d",
-    "Files.cs": "3274f525dca8c051b66022855e6a0601e3a8c87205d16cd3dcfd4eef4472b8f5"
+    "Plans.cs": "80f5423a86429c68b902b52f6121046cde5124f84d837f00fc02a69871823563",
+    "Files.cs": "ed1be3281ce0d2caab450cb843a994be44ca956908743307957046cb41ef2a28"
   },
   "build_environment": {
     "python": "3.12.14",
     "zlib": "1.3.2",
     "git": "git version 2.55.0.windows.5"
   },
-  "installer_bytes": 32235520,
-  "installer_sha256": "dc90a3f1a7afeb409ada1eed483c8b162239190ec3ba20e0ec6fac2eb2fa521b",
-  "release_zip_sha256": "6229578a3d58048eda4355cac9323e12cc907af1e28b985a6e734810d7c4646d",
-  "normalized_sha256": "6d828aeba8e899914dd131d26bee96b4ce26b1ad9557ce645d7739d88f337761"
+  "installer_bytes": 32237056,
+  "installer_sha256": "d111398624041d946fec4052b661094a4d4c6faeccd883416a4db5c1ff6037cd",
+  "release_zip_sha256": "320634b55a19c19dae6b01a951ea7db730e69ea8e84cce97af787a97328780ee",
+  "normalized_sha256": "d2438068af0a62cc8b2b6ee184ae8f3fdf20c8a2f97bb61a211aeb067c4936c9"
 }
