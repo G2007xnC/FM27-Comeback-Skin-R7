@@ -1,14 +1,59 @@
 # Edit the complete R7 skin locally
 
-This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2 or R7.3 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
+This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2, R7.3 or R7.4 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
 
 The editable data comes from Unity's serialized type trees. It includes the UI hierarchy, classes, styles, bindings, tables, textures and other objects that survived compilation. The original author's Unity Editor project, original UXML/USS source, imported design files and project settings were not available for this release. This tool cannot recreate those originals or edit game logic that resides in the game executable or an external plugin.
 
 ## Requirements
 
 - Python 3.12, UnityPy 1.25.4 and lz4 4.4.5 were used for verification. Install the two packages in your own Python environment.
-- For editing, supply a complete, accepted R7, R7.1, R7.2 or R7.3 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
+- For editing, supply a complete, accepted R7, R7.1, R7.2, R7.3 or R7.4 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
 - A full editable checkout creates over 21,000 files. Allow about 1 GB for the first checkout and extra space for variants. A single-object export needs much less space.
+
+## Rebuild R7.4
+
+Start from the [R7.3 skin](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7.3/skin). Run from this directory. Generate the private lookup file with Python 3.14 for its standard Zstandard module, then use the Python 3.12 build environment for the Unity tools.
+
+```sh
+python -m pip install -r requirements.txt
+py -3.14 city_inputs.py path/to/db/2700/2700_fm cities.json --names path/to/cities.lnc --names path/to/stadiums.lnc
+python build_r7_4.py build path/to/R7.3/skin path/to/new-R7.4 --cities cities.json
+python verify_r7_4.py path/to/R7.3/skin path/to/new-R7.4
+python verify_r7_1.py path/to/new-R7.4
+python build_r7_4.py package path/to/new-R7.4 FM27-Comeback-Skin-27.2.0-R7.4.zip
+python build_r7_4.py package --patch path/to/new-R7.4 FM27-Comeback-Skin-27.2.0-R7.4-Update-from-R7.3.zip
+```
+
+The database inputs are FM 2700 `client_db.dat` and `lang_db.dat`. The release used two additional localization files credited to Chowsonpower. Identify them by SHA-256 regardless of filename.
+
+| Input | SHA-256 |
+| --- | --- |
+| City LNC | `44781b49006604407d5b6b256c32d2d0dc657682a31c30bdae0d76525aff9b47` |
+| Stadium LNC | `5325ee5fd4092ba67c006c3ef172f8abd90eec887004030816f68552f090e2f1` |
+| Generated cities.json | `dfeac94da5b6750b2a22150c0408686d28c9612f25d56efb3b69276b873c4346` |
+
+Use `--custom` on the build command for a local build with different or omitted name files. That option keeps the R7.3 input and catalog checks and skips the exact R7.4 output hashes. The package command only accepts the published skin. Keep databases, LNCs and the generated data file outside the repository.
+
+### What the patch changes
+
+- The R7.2 live-match width fix cleared an eight-property rule shared with pre-match views. R7.4 compensates for the reserved 210-unit inset only in the scaled pre-match layer. It leaves the live match bundle and the original rule untouched.
+- Both game routes use `RevampTacticalPlanner`. The tactics fallback now supplies the native pre-match variables during the Tactics and SubmitTeam flow states. Navigation hides the side panel only on the corresponding tactics tab. Ordinary tactics uses the original branch. The fallback retains its host title bar. It does not trigger another screen transition or submit a lineup.
+- The extractor joins stadium references, city UIDs, nations, language tables and name overrides. It projects the database coordinates and reuses existing rules within the rounding tolerance. The game binds city names to CSS classes at runtime. Separate venue-name bindings disambiguate same-name cities only for unique city and stadium pairs. Club nation still supplies the country hint. Neutral venues, modified data or repeated names can remain ambiguous.
+- All 16,009 legacy map points are retained. The build adds 12,740 projected points, including coverage beyond the original index. The input tool reports the 19 venue cities with zero coordinates separately. No geographic position is inferred from a translation or a zero pair.
+
+### Offline results
+
+We evaluated the compiled selectors for each of the 52,388 stadiums with usable coordinates, with club and stadium in the same nation. In each language we used its own city and stadium names and compared the selected point to the projection of the city's database coordinates. The Chinese override test used the two files above and Simplified Chinese for remaining entries.
+
+| Input | Correct | Wrong point | No match |
+| --- | ---: | ---: | ---: |
+| R7.3 with Chinese overrides | 33,159 | 827 | 18,402 |
+| R7.4 with Chinese overrides | 52,381 | 3 | 4 |
+| R7.4 across 25 built-in languages | 1,309,668 | 26 | 6 |
+
+The last row counts stadium and language combinations. No previously correct stadium in these comparisons became a miss or moved to an incorrect point. Identical city and venue names can still refer to separate coordinates. Home and away selectors agreed in the simulation.
+
+The checks compare serialized objects, binding arguments, style declarations, pre-match selector scope and all unaffected bundles. They do not run the game. In FM, check both sides of a fixture, return to team selection, open tactics outside match day and check the live, half-time and full-time layouts.
 
 ## Rebuild R7.3
 
