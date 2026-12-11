@@ -30,8 +30,8 @@ An English installer and a complete copy of the 14 skin files for **Football Man
 | R7.4 file | SHA-256 |
 | --- | --- |
 | Manual ZIP | `84012eb42590e47dc3f3631f475b7af0119da465db8c547fd89c710be837f62d` |
-| English installer ZIP | `8f7f7b2677dd051989655339643566862d5d868c714558e23e9c38a6c1d7a7fd` |
-| Extracted `ComebackSkinSetup.exe` | `968b0f9e4cfd4a0c4ded213caca68ea8bd85afb8b466c41a97d4db889add3e2a` |
+| English installer ZIP | `5760c5016368a0028be894e3be647baa1c428cc946b8125de0570bff0c56f62c` |
+| Extracted `ComebackSkinSetup.exe` | `83a15f0749e5a296b8f47b14b9f0d55b1284640e55b862b6ed15b398b87961b0` |
 | Update from R7.3 | `0dd2d5f0d1b50c04b60e968aa3ece4f865e419c9e7f664cd53c0c9a5b6ad91b6` |
 
 ## Source and licenses
