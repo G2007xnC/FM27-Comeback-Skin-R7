@@ -11,3 +11,19 @@ Follow the [build and verification guide](../rebuild/) to compile a functional i
 ```
 
 City packs have separate team and stadium indexes. Team matches take priority, followed by the club stadium. A number shared by a team and an unrelated stadium cannot cross these indexes.
+
+## Picture pack compatibility
+
+Point the installer at the actual graphics folder with extracted packs. The scanner reads each pack's `config.xml` and resolves its `from` paths. The target under `graphics/pictures/` determines the ID type.
+
+| Target | Usage |
+| --- | --- |
+| `club/ID/city`, `team/ID/city`, `stadium/ID/city` | City images in any folder language |
+| `club/ID/background`, `team/ID/background` | City images |
+| `stadium/ID/stadium`, `stadium/ID/background` | Stadium interior or exterior |
+| `club/ID/stadium`, `team/ID/stadium` | Club stadium fallback |
+| `comp/ID/trophy` | Competition trophy for IDs above 7 |
+
+For older city packs that reuse stadium targets, the scanner still recognizes City or Cities in the pack folder name. A stadium background without a city marker can be ambiguous. Prefer explicit `city` targets when authoring packs. The scanner looks for JPG, JPEG, PNG, GIF and WebP. WebP requires a working Windows decoder. A unique filename can recover a moved subfolder inside the pack. The first available file for a given ID in each index wins.
+
+Run **Set Up Pictures Only** after changing packs. The game uses the generated team mappings until they are regenerated. Team associations come from the bundled team map. Custom IDs outside that table, unknown target formats, archives and loose pictures without a matching config may have no match. Picture setup is optional. Map positions work independently of the picture packs.

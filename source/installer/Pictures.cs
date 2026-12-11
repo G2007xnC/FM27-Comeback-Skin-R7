@@ -61,9 +61,9 @@ internal static class Pictures {
                 string group=m.Groups[1].Value.ToLowerInvariant(),id=m.Groups[2].Value,kind=m.Groups[3].Value.ToLowerInvariant();Dictionary<string,string> table=null;
                 if(group=="comp"&&kind=="trophy"){long v;if(long.TryParse(id,out v)&&v>7)table=ix.Trophy;}
                 else if(group=="continent"&&kind=="logo"){if(File.Exists(cfg+".fmet-original"))ix.LegacyTrophy.Add(id);continue;}
-                else if(cityPack&&(group=="club"||group=="team"||group=="stadium")&&(kind=="background"||kind=="city"||kind=="stadium"))table=group=="stadium"?ix.CityByStadium:ix.City;
-                else if(group=="stadium" && (kind=="background"||kind=="stadium"||kind=="city"))table=kind=="background"?ix.Outside:ix.Inside;
-                else if((group=="team"||group=="club")&&(kind=="stadium"||kind=="background"||kind=="city"))table=kind=="stadium"?ix.Club:ix.City;
+                else if((group=="club"||group=="team"||group=="stadium")&&(kind=="city"||(cityPack&&(kind=="background"||kind=="stadium"))))table=group=="stadium"?ix.CityByStadium:ix.City;
+                else if(group=="stadium" && (kind=="background"||kind=="stadium"))table=kind=="background"?ix.Outside:ix.Inside;
+                else if((group=="team"||group=="club")&&(kind=="stadium"||kind=="background"))table=kind=="stadium"?ix.Club:ix.City;
                 if(table==null||table.ContainsKey(id))continue;string img=Photo(d,row[0],ref fallback);if(img==null){ix.Missing++;continue;}table.Add(id,img);
             }}catch(XmlException){ix.Invalid++;}
         }return ix;
