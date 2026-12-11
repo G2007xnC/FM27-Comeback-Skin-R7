@@ -9,11 +9,6 @@ For Football Manager 27.2.0 on Windows Steam. The full package includes two cata
 
 **Restore.** Close FM and copy your complete backup back to its original paths. Keep the two catalogs and the twelve bundles from the same backup together.
 
-
-## Player Header Patch for R7.1
-
-Apply this package only to an existing R7.1 installation. Close FM, back up the three matching R7.1 files, then extract the patch into the folder containing `fm.exe`. To return to R7.1, restore those three files together. You can upgrade from the patch using either full R7.2 package.
-
 ## English installer
 
 Close FM, extract `ComebackSkinSetup.exe` from the installer ZIP and open it. Select the folder containing `fm.exe`. To map existing picture packs, select the graphics folder containing the packs. Clear the picture option for a skin-only install. Choose **Install Skin**.
