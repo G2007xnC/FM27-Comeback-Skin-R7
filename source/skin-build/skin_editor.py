@@ -126,7 +126,7 @@ def export(args):
             index.append(row)
         check(bool(index),"No matching objects")
         streams=export_streams(args,work)
-        (work/"checkout.json").write_text(json.dumps({"format":FORMAT,"objects":index,"streams":streams},indent=1)+"\n",encoding="utf-8")
+        (work/"checkout.json").write_text(json.dumps({"format":FORMAT,"base_version":args.base_version,"objects":index,"streams":streams},indent=1)+"\n",encoding="utf-8")
         work.rename(output)
     return {"objects":len(index),"trees":sum(r["kind"]=="tree" for r in index),
             "raw":sum(r["kind"]=="raw" for r in index),"stream_members":len(streams)}
@@ -139,6 +139,7 @@ def build(args):
     check(not (work/"checkout.json").is_symlink(),"Linked checkout manifest")
     index = json.loads((work/"checkout.json").read_text("utf-8"))
     check(index["format"] == FORMAT,"Unexpected checkout format")
+    check(index.get("base_version", "r7") == args.base_version, "Checkout belongs to a different base version")
     touched=defaultdict(list);seen=set()
     for row in index["objects"]:
         name,pid,kind = row["bundle"],row["path_id"],row["kind"]
@@ -195,7 +196,7 @@ def build(args):
                     check(encode(o.read_typetree())==expect_tree[pid],"Edited type tree did not round-trip")
             changes.append((name,before,catalog_record(file)));n+=len(expected)
         if changes:update_catalog(target,changes)
-        else: verify(target,"r7")
+        else: verify(target,args.base_version)
         target.rename(output)
     return {"edited_objects":n,"edited_stream_members":ns,"rebuilt_bundles":len(changes),"asset_files":14}
 
@@ -203,7 +204,7 @@ def build(args):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest="command",required=True)
     for cmd in ("list","export","build"):
-        p=sub.add_parser(cmd);p.add_argument("base",type=Path,help="complete R7 directory containing fm_Data")
+        p=sub.add_parser(cmd);p.add_argument("base",type=Path,help="complete R7 or R7.1 directory containing fm_Data")
         if cmd in ("export","build"):
             p.add_argument("work",type=Path,help="editable checkout")
         if cmd=="build":
@@ -214,7 +215,12 @@ def main():
             if cmd=="export":
                 p.add_argument("--format",choices=("tree","raw"),default="tree",help="tree uses raw fallback when needed")
     a=ap.parse_args()
-    verify(a.base,"r7")
+    catalog = next(row for row in MANIFEST if row["path"].endswith("/catalog.hash"))
+    digest = sha((a.base / catalog["path"]).read_bytes())
+    versions = [v for v in ("r7", "r7_1") if catalog[v] == digest]
+    check(len(versions) == 1, "Supply the R7 or R7.1 skin")
+    a.base_version = versions[0]
+    verify(a.base, a.base_version)
     if a.command=="list":
         for name,pid,o,label in select(a):
             print(json.dumps([name,str(pid),o.type.name,label],ensure_ascii=True))

@@ -1,14 +1,26 @@
 # Edit the complete R7 skin locally
 
-This directory provides code to open all twelve R7 Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Supply your own R7 files. No bundle, texture, font, game catalog, extracted object or original installer is included here.
+This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7 or R7.1 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
 
 The editable data comes from Unity's serialized type trees. It includes the UI hierarchy, classes, styles, bindings, tables, textures and other objects that survived compilation. The original author's Unity Editor project, original UXML/USS source, imported design files and project settings were not available for this release. This tool cannot recreate those originals or edit game logic that resides in the game executable or an external plugin.
 
 ## Requirements
 
 - Python 3.12, UnityPy 1.25.4 and lz4 4.4.5 were used for verification. Install the two packages in your own Python environment.
-- For editing, supply a complete, accepted R7 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
+- For editing, supply a complete, accepted R7 or R7.1 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
 - A full editable checkout creates over 21,000 files. Allow about 1 GB for the first checkout and extra space for variants. A single-object export needs much less space.
+
+## Rebuild R7.1
+
+Use the original [R7 skin](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7/skin) as input. Run from this directory and choose a new output path.
+
+```sh
+python -m pip install -r requirements.txt
+python build_r7_1.py path/to/R7/skin path/to/new-R7.1
+python verify_r7_1.py path/to/new-R7.1
+```
+
+The build checks all 14 output hashes against [assets.json](assets.json). To package the release from a checkout of the R7.1 tag, run `python package_r7_1.py FM27-Comeback-Skin-27.2.0-R7.1.zip`. The examples below accept the original R7 skin or R7.1.
 
 ## Export and change an object
 
