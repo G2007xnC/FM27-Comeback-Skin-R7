@@ -204,7 +204,7 @@ def build(args):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest="command",required=True)
     for cmd in ("list","export","build"):
-        p=sub.add_parser(cmd);p.add_argument("base",type=Path,help="complete R7, R7.1, the R7.1 header patch, or R7.2 directory containing fm_Data")
+        p=sub.add_parser(cmd);p.add_argument("base",type=Path,help="complete R7, R7.1, the R7.1 header patch, R7.2, or R7.3 directory containing fm_Data")
         if cmd in ("export","build"):
             p.add_argument("work",type=Path,help="editable checkout")
         if cmd=="build":
@@ -217,8 +217,8 @@ def main():
     a=ap.parse_args()
     catalog = next(row for row in MANIFEST if row["path"].endswith("/catalog.hash"))
     digest = sha((a.base / catalog["path"]).read_bytes())
-    versions = [v for v in ("r7", "r7_1", "r7_1_header", "r7_2") if catalog[v] == digest]
-    check(len(versions) == 1, "Supply the R7, R7.1, the R7.1 header patch, or R7.2 skin")
+    versions = [v for v in ("r7", "r7_1", "r7_1_header", "r7_2", "r7_3") if catalog[v] == digest]
+    check(len(versions) == 1, "Supply the R7, R7.1, the R7.1 header patch, R7.2, or R7.3 skin")
     a.base_version = versions[0]
     verify(a.base, a.base_version)
     if a.command=="list":
