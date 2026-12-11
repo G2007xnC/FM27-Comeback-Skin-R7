@@ -1,11 +1,11 @@
-# FM27 Comeback Skin R7.3
+# FM27 Comeback Skin R7.4
 
 For Football Manager 27.2.0 on Windows Steam.
 
 | Download | Contents | SHA-256 |
 | --- | --- | --- |
-| [Manual ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.3/FM27-Comeback-Skin-27.2.0-R7.3.zip) | 14 game files under `fm_Data/` | `cf775123b01fd51ebd6d56b5ff517f433ec57beaac03a0213373df0b3a5caac4` |
-| [English installer ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.3/FM27-Comeback-Skin-27.2.0-R7.3-Setup-EN.zip) | `ComebackSkinSetup.exe` | `328176a1d86450a316411b0153f8f924f81f75b70b159d44f97645116701f1e5` |
-| [Update from R7.2](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.3/FM27-Comeback-Skin-27.2.0-R7.3-Update-from-R7.2.zip) | Four files for an existing R7.2 installation | `17315b77d7cab9eebd2f94c8041341e64e02b7512e6acdeb4a433f82608f6780` |
+| [Manual ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.4/FM27-Comeback-Skin-27.2.0-R7.4.zip) | 14 game files under `fm_Data/` | `84012eb42590e47dc3f3631f475b7af0119da465db8c547fd89c710be837f62d` |
+| [English installer ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.4/FM27-Comeback-Skin-27.2.0-R7.4-Setup-EN.zip) | `ComebackSkinSetup.exe` | `8f7f7b2677dd051989655339643566862d5d868c714558e23e9c38a6c1d7a7fd` |
+| [Update from R7.3](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.4/FM27-Comeback-Skin-27.2.0-R7.4-Update-from-R7.3.zip) | Four files for an existing R7.3 installation | `0dd2d5f0d1b50c04b60e968aa3ece4f865e419c9e7f664cd53c0c9a5b6ad91b6` |
 
-[Release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.3) · [Matching source](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7.3/source)
+[Release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.4) · [Matching source](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7.4/source)
