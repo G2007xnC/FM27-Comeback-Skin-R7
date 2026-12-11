@@ -1,14 +1,34 @@
 # Edit the complete R7 skin locally
 
-This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2, R7.3 or R7.4 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
+This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2, R7.3, R7.4 or R7.5 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
 
 The editable data comes from Unity's serialized type trees. It includes the UI hierarchy, classes, styles, bindings, tables, textures and other objects that survived compilation. The original author's Unity Editor project, original UXML/USS source, imported design files and project settings were not available for this release. This tool cannot recreate those originals or edit game logic that resides in the game executable or an external plugin.
 
 ## Requirements
 
 - Python 3.12, UnityPy 1.25.4 and lz4 4.4.5 were used for verification. Install the two packages in your own Python environment.
-- For editing, supply a complete, accepted R7, R7.1, R7.2, R7.3 or R7.4 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
+- For editing, supply a complete, accepted R7, R7.1, R7.2, R7.3, R7.4 or R7.5 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
 - A full editable checkout creates over 21,000 files. Allow about 1 GB for the first checkout and extra space for variants. A single-object export needs much less space.
+
+## Rebuild R7.5
+
+Start from the [R7.3 skin](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7.3/skin). Run from this directory. Generate the private lookup file with Python 3.14 for its standard Zstandard module, then use the Python 3.12 build environment for the Unity tools.
+
+```sh
+python -m pip install -r requirements.txt
+py -3.14 city_inputs.py path/to/db/2700/2700_fm cities.json --names path/to/cities.lnc --names path/to/stadiums.lnc
+python build_r7_5.py build path/to/R7.3/skin path/to/new-R7.5 --cities cities.json
+python verify_r7_5.py path/to/R7.3/skin path/to/new-R7.5
+python verify_navigation.py path/to/new-R7.5
+python verify_templates.py path/to/stock-27.2.0 path/to/new-R7.5
+python verify_r7_1.py path/to/new-R7.5
+python build_r7_5.py package path/to/new-R7.5 FM27-Comeback-Skin-27.2.0-R7.5.zip
+python build_r7_5.py package --patch path/to/new-R7.5 FM27-Comeback-Skin-27.2.0-R7.5-Update-from-R7.4.zip
+```
+
+R7.5 builds straight from R7.3 and reuses the R7.4 city index. Use the same database and localization inputs listed below. The six-file update applies to R7.3 and R7.4.
+
+Run `python verify_release.py path/to/R7.3/skin path/to/new-R7.5 path/to/archives` on all three ZIPs. The template comparison reads the original game files and checks nested control references. These checks run offline.
 
 ## Rebuild R7.4
 
