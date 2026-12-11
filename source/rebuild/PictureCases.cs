@@ -97,6 +97,11 @@ internal static class PictureCases {
         Console.WriteLine(Pictures.Apply("",venue,true,s=>{}));
         Assert(File.Exists(Path.Combine(venue,"City Maps","config.xml")) && Installer.Hash(Path.Combine(venue,"City Maps","cityBig.png"))==hashes["cityBig"],
             "Source pack was modified");
+        var localized=Directory.CreateDirectory(Path.Combine(root,"localized")).FullName;
+        Pack(localized,"\u56fe\u7247","town stadium/57/city","inside stadium/57/stadium","club club/333/city");
+        Setup(localized);
+        Match(localized,true,"500 town","333 club","56 blank");
+        Match(localized,false,"500 inside","333 blank","56 blank");
         Console.WriteLine("PASS "+checks+" assertions, synthetic picture packs only.");
     }
 }

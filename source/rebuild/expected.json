@@ -116,7 +116,7 @@
     "git": "git version 2.55.0.windows.5"
   },
   "installer_bytes": 34152960,
-  "installer_sha256": "968b0f9e4cfd4a0c4ded213caca68ea8bd85afb8b466c41a97d4db889add3e2a",
-  "release_zip_sha256": "8f7f7b2677dd051989655339643566862d5d868c714558e23e9c38a6c1d7a7fd",
-  "normalized_sha256": "2dd5ec17006cd24c1ad9d909e495ee6c0c2501b38bd41e89e1d6831372f09ff2"
+  "installer_sha256": "83a15f0749e5a296b8f47b14b9f0d55b1284640e55b862b6ed15b398b87961b0",
+  "release_zip_sha256": "5760c5016368a0028be894e3be647baa1c428cc946b8125de0570bff0c56f62c",
+  "normalized_sha256": "0372b1b1e129044266e43805357440f726ac279a817f7f6fd012a6d9147375c9"
 }
