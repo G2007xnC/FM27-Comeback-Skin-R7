@@ -8,7 +8,7 @@ An English installer and a complete copy of the 14 skin files for **Football Man
 | --- | --- |
 | [Manual ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.2/FM27-Comeback-Skin-27.2.0-R7.2.zip) | The 14 ready-to-use skin files under `fm_Data/` |
 | [English installer ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.2/FM27-Comeback-Skin-27.2.0-R7.2-Setup-EN.zip) | `ComebackSkinSetup.exe`, with optional picture mapping and restoration |
-| [Player Header Patch for R7.1](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.2/FM27-Comeback-Skin-27.2.0-R7.2-Player-Header-Patch.zip) | Three files for an existing R7.1 installation. For the complete R7.2 update, use either full download above. |
+| [Player Header Patch for R7.1 (THIS IS ALREADY INTEGRATED INTO R7.2)](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.2/FM27-Comeback-Skin-27.2.0-R7.2-Player-Header-Patch.zip) | Three files for an existing R7.1 installation. For the complete R7.2 update, use either full download above. |
 
 **Manual installation.** Close Football Manager 27, back up the 14 matching files and extract the manual ZIP into the game folder containing `fm.exe`. If you are upgrading, keep your original stock backup. See the [manual installation and restore instructions](MANUAL-INSTALL.md).
 
