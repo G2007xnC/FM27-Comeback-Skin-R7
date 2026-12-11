@@ -8,8 +8,8 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Runtime.Versioning;
-[assembly:AssemblyFileVersion("7.1.0.0")]
-[assembly:AssemblyInformationalVersion("R7.1")]
+[assembly:AssemblyFileVersion("7.2.0.0")]
+[assembly:AssemblyInformationalVersion("R7.2")]
 [assembly:TargetFramework(".NETFramework,Version=v4.8")]
 internal static class UserPackage {
     static byte[] Open(string key){
@@ -81,6 +81,6 @@ internal static class UserPackage {
     }
     internal static void About(IWin32Window owner){
         using(var f=new Form()){f.Text="Credits and Font License";f.StartPosition=FormStartPosition.CenterParent;f.ClientSize=new Size(630,410);
-            var box=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text="FM27 Comeback Skin 1.9.6 | 27.2.0 R7.1\r\nOriginal skin, mapping data and placeholders by FM Extra Time.\r\nExternal picture packs are supplied separately by the user.\r\n\r\n"+Encoding.UTF8.GetString(Open("license")).TrimStart('\uFEFF')};f.Controls.Add(box);f.ShowDialog(owner);}
+            var box=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text="FM27 Comeback Skin 1.9.6 | 27.2.0 R7.2\r\nOriginal skin, mapping data and placeholders by FM Extra Time.\r\nExternal picture packs are supplied separately by the user.\r\n\r\n"+Encoding.UTF8.GetString(Open("license")).TrimStart('\uFEFF')};f.Controls.Add(box);f.ShowDialog(owner);}
     }
 }

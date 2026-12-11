@@ -13,7 +13,7 @@ if (!(Test-Path -LiteralPath ([IO.Path]::GetDirectoryName($out)) -PathType Conta
 $metadataPath = Join-Path $PSScriptRoot '../rebuild/expected.json'
 $release = Get-Content -Raw -LiteralPath $metadataPath | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash -ne $release.release_zip_sha256) {
-    throw 'The archive is not the released R7.1 installer.'
+    throw 'The archive is not the released R7.2 installer.'
 }
 
 # Read the PE metadata as bytes. Do not execute the program or load it as an assembly.
