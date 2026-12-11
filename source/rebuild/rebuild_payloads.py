@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild and hash-check R7.2's resource streams from user-supplied files. No installer is read or run."""
+"""Rebuild and hash-check R7.3's resource streams from user-supplied files. No installer is read or run."""
 import argparse
 import base64
 import hashlib
@@ -23,7 +23,7 @@ def digest(data):
 def checked(path, expected, label):
     data = path.read_bytes()
     if digest(data) != expected:
-        raise ValueError(f"{label} does not match R7.2's recorded SHA-256.")
+        raise ValueError(f"{label} does not match R7.3's recorded SHA-256.")
     return data
 
 
@@ -85,13 +85,13 @@ def reconstruct(args):
     def normalized(name):
         data = (src / name).read_bytes().replace(b"\r\n", b"\n")
         if digest(data) != expected["lf_source_sha256"][name]:
-            raise ValueError(f"{name} does not match the published R7.2 source.")
+            raise ValueError(f"{name} does not match the published R7.3 source.")
         return data.decode("ascii")
     cat = normalized("Files.cs")
     ref_plans = normalized("Plans.cs")
-    rows = re.findall(r'new Entry\(@"([^"]+)",((?:"[0-9a-f]*",?){12})\)', cat)
+    rows = re.findall(r'new Entry\(@"([^"]+)",((?:"[0-9a-f]*",?){13})\)', cat)
     if len(rows) != 14:
-        raise ValueError("Expected 14 entries in the R7.2 catalog.")
+        raise ValueError("Expected 14 entries in the R7.3 catalog.")
     aux = expected["aux_inputs"]
     mapping = checked(args.club_data / "team_map.txt", aux["team_map.txt"], "Team mapping")
     blank = checked(args.club_data / "fmet_city_none.png", aux["fmet_city_none.png"], "City placeholder")
@@ -134,7 +134,7 @@ def reconstruct(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stock", required=True, type=Path, help="directory containing the stock 27.2.0 fm_Data tree")
-    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.2 fm_Data tree")
+    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.3 fm_Data tree")
     ap.add_argument("--club-data", required=True, type=Path, help="original clubpics directory")
     ap.add_argument("--font-license", required=True, type=Path, help="original Archivo font license file")
     ap.add_argument("--installer-source", type=Path, default=HERE.parent / "installer", help="published installer C# directory")
