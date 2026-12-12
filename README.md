@@ -2,19 +2,21 @@
 
 For **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/).
 
+**Updated R7.6** replaces the withdrawn build. Use the downloads below or the `v7.6` source tag. The Windows installer file version is `7.6.0.2`.
+
 ## Choose one download
 
 | Download | What you get |
 | --- | --- |
-| [English installer](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6-Setup-EN.zip) | Choose either version in the installer. Includes optional picture setup and restore. |
-| [Manual ZIP with map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6.zip) | Show the travel map before team selection. |
-| [Manual ZIP without map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6-No-PreMatch-Map.zip) | Go straight to team selection. |
+| [English installer](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/v7.6/FM27-Comeback-Skin-27.2.0-R7.6-Setup-EN.zip) | Choose either version in the installer. Includes optional picture setup and restore. |
+| [Manual ZIP with map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/v7.6/FM27-Comeback-Skin-27.2.0-R7.6.zip) | Show the travel map before team selection. |
+| [Manual ZIP without map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/v7.6/FM27-Comeback-Skin-27.2.0-R7.6-No-PreMatch-Map.zip) | Go straight to team selection. |
 
 Each manual ZIP contains all 14 files. The installer includes both versions and works on its own.
 
 ## Changes in R7.6
 
-- Team selection and the half-time and full-time reports use one solid background to prevent stray lettering and uneven transparency between panels.
+- The team selection screen uses a solid background to cover stray text. The travel map keeps its R7.5 layout and Continue button. Half-time and full-time reports keep the stadium visible through the background.
 - Hover over a trophy or competition logo on the club overview or in the Honours cabinet to see the years the club won that competition. The years come from the current save.
 - You can switch the pre-match map on or off without uninstalling the skin. Both variants keep team selection and the start-match action.
 
@@ -23,7 +25,7 @@ Each manual ZIP contains all 14 files. The installer includes both versions and 
 Close FM and keep a backup of the 14 original files.
 
 1. Extract `ComebackSkinSetup.exe` and select the game folder containing `fm.exe`.
-2. Leave **Show pre-match map** checked to keep the map. Clear it to go straight to team selection. Setup detects an existing R7.6 installation and selects its current setting.
+2. Choose **With map** to see the travel map or **Skip map** for direct team selection. Setup defaults to **Skip map** on a clean install and keeps the detected R7.6 selection on upgrades.
 3. To map existing picture packs, enable the picture option and select their graphics folder. Leave it off to keep your current picture mappings.
 4. Click **Install Skin**. To switch later, change the map option and click **Install Skin** again. **Restore Original** restores all 14 stock files. **Restore Picture Mappings** is also available separately.
 
@@ -33,12 +35,12 @@ For manual installation, extract one manual ZIP into the folder containing `fm.e
 
 | File | SHA-256 |
 | --- | --- |
-| English installer | `7ea92c687245d68393e84d8d13dd919578ab9ae838ec975a43ded7e9d704aa8c` |
-| Manual ZIP with map | `08efed7de15909e6b59c7944a18a77dac82def8b4c3a8b8645003377ecb864af` |
-| Manual ZIP without map | `3e9f37689d839136c65b39e0106bd0f2d46a25b75be0caccbf733a150fd2ae16` |
-| Extracted `ComebackSkinSetup.exe` | `f1e1372b64d1195fe48eb804255b2bdb335b4494e259b6f8897873cb5ddadfc7` |
+| English installer | `961dc70f21052fb41dd8349945cbbd19d79f994bdda7fe3301143e59528638af` |
+| Manual ZIP with map | `3f0d51147fe5722c6c8795315491032e2dd7e29ed44a34578ffd945854902178` |
+| Manual ZIP without map | `eb924a0927b5486b0bfe9ba98bbdd029faec72ad3cc5dbc17819ba95af9ea151` |
+| Extracted `ComebackSkinSetup.exe` | `a81c9446d4bc08ebdfbe75587eaaeaea608098d4a2d9fa90fce8ea1b4c15e686` |
 
-Offline checks covered both skin builds, navigation, tooltip bindings, installer switching and restoration. Rendering and hover behaviour still need confirmation in a running game.
+The rebuilt manual ZIPs match the published files byte for byte. The checksums identify this release. They do not verify in-game appearance or interaction.
 
 ## Source and licenses
 
@@ -66,7 +68,7 @@ The repository includes the released skin resources for inspection. Save games, 
 
 ## Releases
 
-- [R7.6 release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.6)
+- [R7.6 release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/v7.6)
 - [Previous R7.5 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.5)
 - [Previous R7.4 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.4)
 - [Previous R7.3 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.3)

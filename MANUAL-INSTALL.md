@@ -13,6 +13,6 @@ For Football Manager 27.2.0 on Windows Steam. The full package includes two cata
 
 ## English installer
 
-Close FM, extract `ComebackSkinSetup.exe` from the installer ZIP and open it. Select the folder containing `fm.exe`. Check **Show pre-match map** to keep the map or clear it to skip the map. To map existing picture packs, select the graphics folder containing the packs. Clear the picture option for a skin-only install. Choose **Install Skin**.
+Close FM, extract `ComebackSkinSetup.exe` from the installer ZIP and open it. Select the folder containing `fm.exe`. Under **Pre-match map**, choose **With map** or **Skip map**. To map existing picture packs, select the graphics folder containing the packs. Clear the picture option for a skin-only install. Choose **Install Skin**.
 
 Use **Restore Original** in the R7.6 installer to restore the 14 stock game files, including after a manual install. **Restore Picture Mappings** restores the mappings previously backed up by the installer.
