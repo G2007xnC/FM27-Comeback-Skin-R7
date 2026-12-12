@@ -17,7 +17,7 @@ Each manual ZIP contains all 14 files. The installer includes both versions and 
 Close FM and keep a backup of the 14 original files.
 
 1. Extract `ComebackSkinSetup.exe` and select the game folder containing `fm.exe`.
-2. Choose **With map** to see the travel map or **Skip map** for direct team selection. Setup defaults to **Skip map** on a clean install and keeps the detected R7.6 selection on upgrades.
+2. Choose **With map** to see the travel map or **Skip map** for direct team selection.
 3. To map existing picture packs, enable the picture option and select their graphics folder. Leave it off to keep your current picture mappings.
 4. Click **Install Skin**. To switch later, change the map option and click **Install Skin** again. **Restore Original** restores all 14 stock files. **Restore Picture Mappings** is also available separately.
 
