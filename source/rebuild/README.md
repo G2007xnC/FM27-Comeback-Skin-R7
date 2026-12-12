@@ -1,16 +1,16 @@
-# Build the R7.5 English installer
+# Build the R7.6 English installer
 
-Run from the repository root. Supply a stock Windows Steam FM27 27.2.0 tree with the 14 original files, the released `skin/` directory and the original 1.9.6 `clubpics/` directory containing its team mapping and two placeholders. Use new output directories under an existing parent.
+Run from the repository root. Supply a stock Windows Steam FM27 27.2.0 tree with the 14 original files, the standard `skin/` directory, the [manual ZIP without the map](../../release/) extracted into `../no-map` and the original 1.9.6 `clubpics/` directory containing its team mapping and two placeholders. Use new output directories under an existing parent.
 
 The release used CPython 3.12.14, classic zlib 1.3.2 and Git 2.55.0.windows.5. The exact compression settings affect the reconstruction plans and hashes. Compilation requires Windows, PowerShell and the 64-bit .NET Framework 4.x compiler with WPF reference assemblies.
 
 ```powershell
-python source/rebuild/rebuild_payloads.py --stock ../stock --skin ./skin --club-data ../original/clubpics --font-license ./licenses/Archivo-OFL-1.1.txt --output ../payload
+python source/rebuild/rebuild_payloads.py --stock ../stock --skin ./skin --no-map ../no-map --club-data ../original/clubpics --font-license ./licenses/Archivo-OFL-1.1.txt --output ../payload
 ./source/rebuild/Build-Installer.ps1 -PayloadDirectory ../payload -OutputDirectory ../compiled
 python source/rebuild/compare_executables.py --rebuilt ../compiled/ComebackSkinSetup.exe
 ```
 
-The first step verifies the inputs, regenerates 25 compressed resources and checks the plans and hashes. The second step compiles and links those resources. The verifier compares all remaining bytes after normalizing the compiler timestamp and module identifier fields. For a direct comparison, add `--released` followed by the path to the EXE extracted from the official R7.5 installer ZIP. To distribute an installer ZIP, archive only `ComebackSkinSetup.exe` at the ZIP root.
+The first step verifies the inputs, regenerates 28 compressed resources including three for the no-map variant and checks the plans and hashes. The second step compiles and links those resources. The verifier compares all remaining bytes after normalizing the compiler timestamp and module identifier fields. For a direct comparison, add `--released` followed by the path to the EXE extracted from the official R7.6 installer ZIP. To distribute an installer ZIP, archive only `ComebackSkinSetup.exe` at the ZIP root.
 
 See [verification results](verification.md) and [expected.json](expected.json) for the release identifiers.
 

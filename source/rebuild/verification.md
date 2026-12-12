@@ -1,15 +1,15 @@
-# R7.5 installer verification
+# R7.6 installer verification
 
-The release ZIP contains one entry, `ComebackSkinSetup.exe`. Its file version is `7.5.0.0`, and its product version is `R7.5`.
+The English installer ZIP contains only `ComebackSkinSetup.exe`, file version `7.6.0.0`, product version `R7.6`.
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Installer ZIP | `42029123175e07d474078970b4eeb11058a1a2b46c906fd8508903ad6b575016` |
-| Released EXE | `e0d444b484022fa14d987453bd666eb10c5bda610571dc5e6694555af8a0b4e5` |
-| EXE with compiler timestamp and module identifier fields normalized | `b813def4a69c8a5b50f66182f5098d14025788ef77363cdf44572dbbf12e5dae` |
+| Installer ZIP | `7ea92c687245d68393e84d8d13dd919578ab9ae838ec975a43ded7e9d704aa8c` |
+| Released EXE | `f1e1372b64d1195fe48eb804255b2bdb335b4494e259b6f8897873cb5ddadfc7` |
+| EXE after normalizing compiler timestamp and module identifiers | `6159502f72a126a71bb01a1c6cf315488984bbe5366d8ee962a0301ad5fd3e82` |
 
-An independent build regenerated all 25 embedded resources and compiled the same source. The normalized bytes of the two 35,965,952-byte executables matched. All 25 streams extracted from the released ZIP matched the expected sizes and hashes.
+The [rebuild](README.md) reproduced all 28 embedded resources. Both executables were 37,367,296 bytes and matched after normalization. The [resource reader](../installer/Export-LinkedResources.ps1) checks each embedded stream against [expected.json](expected.json) without running setup.
 
-The installer routines from the EXE extracted from the ZIP were exercised in a disposable game directory. Stock 27.2.0, R4, R7, R7.1, R7.2, R7.3, R7.4 and the three local R7.4 test builds all produced the same 14 R7.5 file hashes. Restoration returned all 14 stock hashes. Repeating installation or restoration wrote zero files. The installer refused to overwrite an unrecognized file. A trophy fixture exercised picture setup and restoration of all three mapping sets.
+In a disposable game directory, 53 installation, switching, repeat and restore operations each matched all 14 expected hashes. Inputs included stock 27.2.0, R4, R7 through R7.5, an early R7.4 build, the optional R7.5 trophy and map patches individually and together, and both manual R7.6 variants. Switching variants wrote three files. Repeating an operation wrote none. Setup rejected an unknown modification. An interrupted switch rolled back to its starting state.
 
-The separate [picture mapping test](Test-Pictures.ps1) passed 78 assertions. It covers overlapping ID values, team priority, stadium-only city packs, explicit city records in non-English folders, missing IDs, repeat setup and preservation of the source pack on restore. These are offline checks. They do not establish in-game rendering or behavior on every system.
+The [picture mapping tests](Test-Pictures.ps1) passed 78 assertions. A separate trophy fixture verified setup and restoration of all three mapping sets. These checks ran offline. In-game rendering and hover behaviour still need confirmation.

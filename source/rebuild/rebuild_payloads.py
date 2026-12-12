@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild and hash-check R7.5's resource streams from user-supplied files. No installer is read or run."""
+"""Rebuild and hash-check R7.6's resource streams from user-supplied files. No installer is read or run."""
 import argparse
 import base64
 import hashlib
@@ -23,7 +23,7 @@ def digest(data):
 def checked(path, expected, label):
     data = path.read_bytes()
     if digest(data) != expected:
-        raise ValueError(f"{label} does not match R7.5's recorded SHA-256.")
+        raise ValueError(f"{label} does not match R7.6's recorded SHA-256.")
     return data
 
 
@@ -81,17 +81,18 @@ def plan(file0, file1, stock, skin, hashes, scratch):
 def reconstruct(args):
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     src = args.installer_source.resolve(strict=True)
-    # Git may normalize text checkouts to CRLF. Verify canonical LF for these two C# files.
-    def normalized(name):
+    # Git can normalize line endings on checkout.
+    canonical = {}
+    for name, checksum in expected["lf_source_sha256"].items():
         data = (src / name).read_bytes().replace(b"\r\n", b"\n")
-        if digest(data) != expected["lf_source_sha256"][name]:
-            raise ValueError(f"{name} does not match the published R7.5 source.")
-        return data.decode("ascii")
-    cat = normalized("Files.cs")
-    ref_plans = normalized("Plans.cs")
-    rows = re.findall(r'new Entry\(@"([^"]+)",("[0-9a-f]{64}","[0-9a-f]{64}"(?:,"(?:[0-9a-f]{64})?")*)\)', cat)
-    if len(rows) != 14:
-        raise ValueError("Expected 14 entries in the R7.5 catalog.")
+        if digest(data) != checksum:
+            raise ValueError(f"Unexpected installer source: {name}")
+        canonical[name] = data
+    cat = canonical["Files.cs"].decode("ascii")
+    ref_plans = canonical["Plans.cs"].decode("ascii")
+    rows = re.findall(r'new Entry\(@"([^"]+)", ((?:"[0-9a-f]{64}", ){2,}"[0-9a-f]{64}")\)', cat)
+    if len(rows) != 14 or len({row[0] for row in rows}) != 14:
+        raise ValueError("Expected 14 entries in the R7.6 catalog.")
     aux = expected["aux_inputs"]
     mapping = checked(args.club_data / "team_map.txt", aux["team_map.txt"], "Team mapping")
     blank = checked(args.club_data / "fmet_city_none.png", aux["fmet_city_none.png"], "City placeholder")
@@ -111,15 +112,24 @@ def reconstruct(args):
             hashes = re.findall(r'"([0-9a-f]*)"', catalog_hashes)
             p0 = (args.stock / rel).resolve(strict=True)
             p1 = (args.skin / rel).resolve(strict=True)
-            stock, skin = checked(p0, hashes[1], f"Stock {rel}"), checked(p1, hashes[0], f"Skin {rel}")
-            mode, blobs = plan(p0, p1, stock, skin, hashes, scratch)
-            plans.append([mode, len(stock), len(skin)])
+            p2 = (args.no_map / rel).resolve(strict=True)
+            stock = checked(p0, hashes[2], f"Stock {rel}")
+            skin = checked(p1, hashes[0], f"Standard {rel}")
+            no_map = checked(p2, hashes[1], f"No map {rel}")
+            mode, blobs = plan(p0, p1, stock, skin, [hashes[0], hashes[2], hashes[1], *hashes[3:]], scratch)
+            plans.append([mode, len(stock), len(skin), 0 if skin == no_map else len(no_map)])
+            if skin != no_map:
+                choices = [encoded(0, no_map)]
+                delta = git_records(p1, p2, scratch)
+                if delta:
+                    choices.append(encoded(*delta[0]))
+                (records / f"g{i}_nomap").write_bytes(min(choices, key=len))
             for j, blob in enumerate(blobs):
                 (records / f"g{i}_{j}").write_bytes(blob)
         for name, data in [("team", mapping), ("blank", blank), ("license", license_data)]:
             (records / name).write_bytes(gzip_r7(data))
-        rows_csharp = ",".join("new int[]{" + ",".join(map(str, row)) + "}" for row in plans)
-        generated = "internal static class Plans{internal static readonly int[][] Rows={" + rows_csharp + "};}"
+        rows_csharp = "".join("    new int[]{" + ",".join(map(str, row)) + "},\n" for row in plans)
+        generated = "internal static class Plans { internal static readonly int[][] Rows = {\n" + rows_csharp + "};}\n"
         if generated != ref_plans:
             raise ValueError(f"Plans.cs mismatch with zlib {zlib.ZLIB_RUNTIME_VERSION}. Use the Python, zlib and Git versions recorded in expected.json.")
         result = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p.read_bytes())} for p in records.iterdir()}
@@ -134,7 +144,8 @@ def reconstruct(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stock", required=True, type=Path, help="directory containing the stock 27.2.0 fm_Data tree")
-    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.5 fm_Data tree")
+    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.6 fm_Data tree")
+    ap.add_argument("--no-map", required=True, type=Path, help="directory containing the R7.6 no-map fm_Data tree")
     ap.add_argument("--club-data", required=True, type=Path, help="original clubpics directory")
     ap.add_argument("--font-license", required=True, type=Path, help="original Archivo font license file")
     ap.add_argument("--installer-source", type=Path, default=HERE.parent / "installer", help="published installer C# directory")
@@ -144,7 +155,7 @@ def main():
         n = reconstruct(args)
     except (OSError, ValueError, zlib.error, subprocess.SubprocessError) as e:
         ap.exit(1, f"ERROR: {e}\n")
-    print(f"PASS: 14 stock and 14 skin inputs verified. Reconstructed {n} matching streams and the published Plans.cs.")
+    print(f"PASS: 14 stock and 28 skin inputs verified. Reconstructed {n} matching streams and the published Plans.cs.")
 
 
 if __name__ == "__main__":
