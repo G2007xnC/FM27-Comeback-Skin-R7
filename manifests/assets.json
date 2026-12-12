@@ -9,8 +9,8 @@
     "r7_3_sha256": "e0f122fde699d24e7e9cd566dce650cbdd862deec39d2a8ec9fa8725902fedb8",
     "r7_4_sha256": "ac7700de6553d817920b1c5968e33c1a919e42d8dadcc900bd638cb2026d2e81",
     "r7_5_sha256": "f6cd320ed3be460a39e5b3b2315c670c4182ba33a72fb9eea6a6a00ab541d270",
-    "r7_6_sha256": "fc63a43a0dba63ef900eda7e1c9dfa4ac86e547c5a7a2ea7ebeed388e37a9167",
-    "r7_6_no_map_sha256": "f8c73feef61df6828ca1d9d7e4fb6891044adec8cddf4a18e90eaf54a1001e8a"
+    "r7_6_sha256": "6c9f732d043b1eb45300dcadf5268a195c34928cac0a0c5fa89c2f2a7acdbb2f",
+    "r7_6_no_map_sha256": "03c0f8e4575e8a36ccc628231ec0aa3b908995236946ee193222d62a33bbfedc"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/catalog.hash",
@@ -22,8 +22,8 @@
     "r7_3_sha256": "1c19a530081a3c72fedaa1553ca836f3e91d06c6037fe2aa20e4eacfa0592567",
     "r7_4_sha256": "ee6b72539ec4c2a9db6fd821b26934097008da823693fa23776f6b1957b5f13d",
     "r7_5_sha256": "029101255a9fe8dca209bb3daad7594aa92f33acd835c1b4e2637d7f9ee2f5a0",
-    "r7_6_sha256": "b430256d2aeece1b5b4e140199baa2b26625ff0392da95e934e40e8c52e697d0",
-    "r7_6_no_map_sha256": "85b7c5f10c59cd6bbf6c21500324b5f75e01f3a531e0f7bb925a6d55afe2bb7e"
+    "r7_6_sha256": "bf7707517c8ed49ee1ace3de510b4470bfe63cb4efe18f00df44414894e578be",
+    "r7_6_no_map_sha256": "e8c451310cfce3f84d4a40d0cbb61f36720bfe281b0a9e448ae0aa6959275e51"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/gamemodules_assets_gameworld.bundle",
@@ -100,8 +100,8 @@
     "r7_3_sha256": "e48313be20393feea66504f39b3f993eb18f292541192a257d6bff21dd7397b3",
     "r7_4_sha256": "c07d9ad303e985e76fcca0c6210ffc0847745bae9781553d2255da3b260d26ef",
     "r7_5_sha256": "0d54ca555b984fc5c802446c166a4284d659b65a5ab51f5a37c8cbf35281eb49",
-    "r7_6_sha256": "0a409e99597d87d37f6453418e3876f41d842b5eced426ce859c7313d6b245b3",
-    "r7_6_no_map_sha256": "0a409e99597d87d37f6453418e3876f41d842b5eced426ce859c7313d6b245b3"
+    "r7_6_sha256": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8",
+    "r7_6_no_map_sha256": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tablefactories_assets_all.bundle",
@@ -152,7 +152,7 @@
     "r7_3_sha256": "fbe103625fedc20dd8c730ba0edebe6732f59b13dd98c4975fa7bbe46218e882",
     "r7_4_sha256": "51d95f885e594fb5c0a1b8ac536f8093f8b635f4c1c1018c19922596ff6bfb5c",
     "r7_5_sha256": "f64ff8ccd64b1e27d9d94a401badc6a3eede8cf687a24265a6d9d40d944055a3",
-    "r7_6_sha256": "9a8ba0b77b49c7ccb05d7e68805f9b6bb56e9b194db02c1fc2a2664b9d49e82f",
+    "r7_6_sha256": "a51945582d7be503527ef8649a28dfdaa9e416f8d931158553a5b24de46d962d",
     "r7_6_no_map_sha256": "134ee7e3d0613e209d8bd56510f559cc57126ce7eba3478e69f12b165fd85b7c"
   },
   {
