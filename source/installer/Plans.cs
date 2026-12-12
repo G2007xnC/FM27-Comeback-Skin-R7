@@ -1,1 +1,16 @@
-internal static class Plans{internal static readonly int[][] Rows={new int[]{1,3326884,3601472},new int[]{1,32,32},new int[]{5,59585,61360},new int[]{4,15395,15440},new int[]{5,22574,22835},new int[]{5,86410,86441},new int[]{4,338091,341107},new int[]{2,1156479,13230602},new int[]{5,190477,192961},new int[]{5,369013,372591},new int[]{5,936758,945412},new int[]{2,9373377,9802608},new int[]{2,3763849,3835340},new int[]{2,543725,549751}};}
+internal static class Plans { internal static readonly int[][] Rows = {
+    new int[]{1,3326884,3601472,3601472},
+    new int[]{1,32,32,32},
+    new int[]{5,59585,61360,0},
+    new int[]{4,15395,15440,0},
+    new int[]{5,22574,22835,0},
+    new int[]{5,86410,86441,0},
+    new int[]{4,338091,341107,0},
+    new int[]{2,1156479,13230439,0},
+    new int[]{5,190477,192961,0},
+    new int[]{5,369013,372591,0},
+    new int[]{5,936758,945412,0},
+    new int[]{2,9373377,9801623,9721261},
+    new int[]{2,3763849,3835340,0},
+    new int[]{2,543725,549779,0},
+};}

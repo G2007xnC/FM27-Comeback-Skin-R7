@@ -10,18 +10,23 @@ using System.Drawing;
 using Microsoft.Win32;
 
 internal sealed class Entry {
-    internal readonly string Path, Skin, Stock;
+    internal readonly string Path, Skin, NoMap, Stock;
     private readonly string[] earlier;
 
-    internal Entry(string path, string skin, string stock, params string[] previousHashes) {
+    internal Entry(string path, string skin, string noMap, string stock, params string[] previousHashes) {
         Path = path;
         Skin = skin;
+        NoMap = noMap;
         Stock = stock;
         earlier = previousHashes;
     }
 
+    internal string Target(bool install, bool showMap) {
+        return install ? (showMap ? Skin : NoMap) : Stock;
+    }
+
     internal bool Recognizes(string hash) {
-        return hash == Stock || hash == Skin || Array.IndexOf(earlier, hash) >= 0;
+        return hash == Stock || hash == Skin || hash == NoMap || Array.IndexOf(earlier, hash) >= 0;
     }
 }
 internal static class Installer {
@@ -47,7 +52,7 @@ internal static class Installer {
                 throw new IOException("Save your game and exit FM27 before continuing.");
         }
     }
-    internal static int Apply(string package,string target,bool install,Action<string> report) {
+    internal static int Apply(string target,bool install,bool showMap,Action<string> report) {
         string game=Path.GetFullPath(target),exe=Path.Combine(game,"fm.exe");
 
         CheckPath(exe);Closed(exe);
@@ -62,7 +67,7 @@ internal static class Installer {
         }
         var entries=Catalog.Files;var before=new string[entries.Length];var changes=new List<int>();
         for(int i=0;i<entries.Length;i++){
-            var e=entries[i];string dst=Path.Combine(game,e.Path),want=install?e.Skin:e.Stock;
+            var e=entries[i];string dst=Path.Combine(game,e.Path),want=e.Target(install,showMap);
             report("Checking "+Path.GetFileName(e.Path));CheckPath(dst);
 
             before[i]=Hash(dst);
@@ -80,16 +85,20 @@ internal static class Installer {
         try {
             foreach(int i in changes){
                 var e=entries[i];string staged=Path.Combine(work,i+".new");
-                UserPackage.Stage(i,install,Path.Combine(game,e.Path),staged);
-                if(Hash(staged)!=(install?e.Skin:e.Stock))throw new IOException("A staged file failed its integrity check.");
+                UserPackage.Stage(i,install,showMap,Path.Combine(game,e.Path),staged);
+                if(Hash(staged)!=(e.Target(install,showMap)))throw new IOException("A staged file failed its integrity check.");
             }
             Closed(exe);
+            for(int i=0;i<entries.Length;i++){
+                if(Hash(Path.Combine(game,entries[i].Path))!=before[i])
+                    throw new IOException("Game files changed while setup was preparing the update.");
+            }
             foreach(int i in changes){
                 var e=entries[i];string dst=Path.Combine(game,e.Path);report("Writing "+Path.GetFileName(dst));
                 if(Hash(dst)!=before[i])throw new IOException("Another program changed a game file during setup. Setup stopped.");
                 File.Replace(Path.Combine(work,i+".new"),dst,Path.Combine(work,i+".old"),true);
                 applied.Add(i);
-                if(Hash(dst)!=(install?e.Skin:e.Stock))throw new IOException("A file failed its integrity check after installation.");
+                if(Hash(dst)!=(e.Target(install,showMap)))throw new IOException("A file failed its integrity check after installation.");
             }
         } catch(Exception orig) {
             string errors="";

@@ -8,8 +8,8 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Runtime.Versioning;
-[assembly:AssemblyFileVersion("7.5.0.0")]
-[assembly:AssemblyInformationalVersion("R7.5")]
+[assembly:AssemblyFileVersion("7.6.0.0")]
+[assembly:AssemblyInformationalVersion("R7.6")]
 [assembly:TargetFramework(".NETFramework,Version=v4.8")]
 internal static class UserPackage {
     static byte[] Open(string key){
@@ -52,7 +52,7 @@ internal static class UserPackage {
         }
         if(used!=target)throw new InvalidDataException();return output;
     }
-    internal static void Stage(int i,bool install,string current,string output){
+    internal static void Stage(int i,bool install,bool showMap,string current,string output){
         int[] r=Plans.Rows[i];string key="g"+i+"_";int want=r[install?2:1];byte[] bytes;
         switch(r[0]){
         case 1:case 2:
@@ -62,7 +62,14 @@ internal static class UserPackage {
         case 4:case 5:
             bytes=ReadRecord(Open(key+(install||r[0]==5?"0":"1")),File.ReadAllBytes(current),want);break;
         default:throw new InvalidDataException();
-        }File.WriteAllBytes(output,bytes);
+        }
+        // Apply the optional record to the verified standard version in memory.
+        // Restoration always uses the stock path, regardless of the checkbox.
+        if(install && !showMap && r[3]>0){
+            if(Digest(bytes)!=Catalog.Files[i].Skin)throw new InvalidDataException("Invalid standard skin data.");
+            bytes=ReadRecord(Open(key+"nomap"),bytes,r[3]);
+        }
+        File.WriteAllBytes(output,bytes);
     }
     static string Digest(byte[] b){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
     internal static void CheckPictures(){
@@ -81,6 +88,6 @@ internal static class UserPackage {
     }
     internal static void About(IWin32Window owner){
         using(var f=new Form()){f.Text="Credits and Font License";f.StartPosition=FormStartPosition.CenterParent;f.ClientSize=new Size(630,410);
-            var box=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text="FM27 Comeback Skin 1.9.6 | 27.2.0 R7.5\r\nOriginal skin, mapping data and placeholders by FM Extra Time.\r\nExternal picture packs are supplied separately by the user.\r\n\r\n"+Encoding.UTF8.GetString(Open("license")).TrimStart('\uFEFF')};f.Controls.Add(box);f.ShowDialog(owner);}
+            var box=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text="FM27 Comeback Skin 1.9.6 | 27.2.0 R7.6\r\nOriginal skin, mapping data and placeholders by FM Extra Time.\r\nExternal picture packs are supplied separately by the user.\r\n\r\n"+Encoding.UTF8.GetString(Open("license")).TrimStart('\uFEFF')};f.Controls.Add(box);f.ShowDialog(owner);}
     }
 }
