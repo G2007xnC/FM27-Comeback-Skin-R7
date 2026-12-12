@@ -6,9 +6,10 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
+from build_r7_6 import VERSIONS
 from build_r7_2 import match_geometry, player_header, rule
 from build_r7_3 import FRAME, PITCH
-from pipeline import AA, MANIFEST, PLATFORM, STYLE, WORLD, verify
+from pipeline import AA, MANIFEST, PLATFORM, STYLE, WORLD
 from unity_bundle import catalog_record, check, objects, sha, unity_hash
 from verify_r7_1 import check_layout, named, nodes
 
@@ -82,37 +83,30 @@ def styles(root):
         check(popup[prop] == {"unit": unit, "value": value}, "Role details viewport")
 
 
-def packages(root, folder):
-    name = "FM27-Comeback-Skin-27.2.0-R7.5"
-    for suffix in (".zip", "-Update-from-R7.4.zip"):
-        paths = {r["path"] for r in MANIFEST if suffix == ".zip" or r["r7_5"] != r["r7_4"]}
-        with ZipFile(folder / (name + suffix)) as archive:
-            check(sorted(archive.namelist()) == sorted(paths), "Unexpected ZIP entries")
-            for row in MANIFEST:
-                key = row["path"]
-                if key in paths:
-                    check(archive.read(key) == (root / key).read_bytes(), key)
-                else:
-                    check(row["r7_3"] == row["r7_4"] == row["r7_5"], "Incomplete upgrade " + key)
+def packages(folder):
     expected = json.loads((HERE.parent / "rebuild/expected.json").read_bytes())
-    setup = folder / (name + "-Setup-EN.zip")
+    setup = folder / "FM27-Comeback-Skin-27.2.0-R7.6-Setup-EN.zip"
     check(sha(setup.read_bytes()) == expected["release_zip_sha256"], "Installer ZIP")
     with ZipFile(setup) as archive:
         check(archive.namelist() == ["ComebackSkinSetup.exe"] and
               sha(archive.read("ComebackSkinSetup.exe")) == expected["installer_sha256"], "Installer")
+    for key, filename in VERSIONS.items():
+        check(sha((folder / filename).read_bytes()) == {
+            "r7_6": "08efed7de15909e6b59c7944a18a77dac82def8b4c3a8b8645003377ecb864af",
+            "r7_6_no_map": "3e9f37689d839136c65b39e0106bd0f2d46a25b75be0caccbf733a150fd2ae16",
+        }[key], filename)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("baseline", type=Path, help="published R7.3 skin")
-    parser.add_argument("candidate", type=Path)
-    parser.add_argument("archives", type=Path, help="folder containing all three release ZIPs")
+    parser.add_argument("baseline", type=Path, help="published R7.5 skin")
+    parser.add_argument("release", type=Path, help="R7.6 build output including the published installer ZIP")
     args = parser.parse_args()
-    verify(args.candidate, "r7_5")
-    packages(args.candidate, args.archives)
-    game_files(args.candidate)
-    styles(args.candidate)
-    for script, inputs in (("verify_r7_5.py", [args.baseline, args.candidate]),
-                           ("verify_navigation.py", [args.candidate])):
-        subprocess.run([sys.executable, HERE / script, *inputs], check=True)
+    packages(args.release)
+    subprocess.run([sys.executable, HERE / "verify_r7_6.py", args.baseline, args.release], check=True)
+    for key in VERSIONS:
+        root = args.release / key
+        game_files(root)
+        styles(root)
+        subprocess.run([sys.executable, HERE / "verify_navigation.py", root], check=True)
     print("Release files and offline checks passed. In-game verification is separate.")

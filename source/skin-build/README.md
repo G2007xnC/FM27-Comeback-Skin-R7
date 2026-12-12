@@ -1,14 +1,33 @@
 # Edit the complete R7 skin locally
 
-This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2, R7.3, R7.4 or R7.5 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
+This directory provides code to open all twelve Unity bundles, edit their compiled asset data, and rebuild a complete fourteen-file skin in a new directory. Use the 14 files in the R7, R7.1, R7.2, R7.3, R7.4, R7.5 or either R7.6 skin. No bundle, texture, font, game catalog, extracted object or original installer is included here.
 
 The editable data comes from Unity's serialized type trees. It includes the UI hierarchy, classes, styles, bindings, tables, textures and other objects that survived compilation. The original author's Unity Editor project, original UXML/USS source, imported design files and project settings were not available for this release. This tool cannot recreate those originals or edit game logic that resides in the game executable or an external plugin.
 
 ## Requirements
 
 - Python 3.12, UnityPy 1.25.4 and lz4 4.4.5 were used for verification. Install the two packages in your own Python environment.
-- For editing, supply a complete, accepted R7, R7.1, R7.2, R7.3, R7.4 or R7.5 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
+- For editing, supply a complete, accepted R7, R7.1, R7.2, R7.3, R7.4, R7.5 or either R7.6 directory containing `fm_Data/StreamingAssets/aa`. A copy of just the fourteen files in [assets.json](assets.json) is sufficient. Each command checks their SHA-256 hashes. Use a separate workspace for generated files and keep your installed game closed when deploying your own changes.
 - A full editable checkout creates over 21,000 files. Allow about 1 GB for the first checkout and extra space for variants. A single-object export needs much less space.
+
+## Rebuild both R7.6 packages
+
+Extract the [R7.5 full manual ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.5/FM27-Comeback-Skin-27.2.0-R7.5.zip) into `../../../R7.5`. Its `fm_Data` directory is the input. The repository's `../../skin` already contains standard R7.6. Run these commands from this directory and choose a new output directory.
+
+```sh
+python build_r7_6.py ../../../R7.5 ../../../new-R7.6
+python verify_r7_6.py ../../../R7.5 ../../../new-R7.6
+python verify_navigation.py ../../../new-R7.6/r7_6
+python verify_navigation.py ../../../new-R7.6/r7_6_no_map
+python verify_r7_1.py ../../../new-R7.6/r7_6
+python verify_r7_1.py ../../../new-R7.6/r7_6_no_map
+```
+
+The output contains two full manual ZIPs and their unpacked trees. Both variants draw a solid background at five menu roots and reset the frame material only under those roots. The club overview and Honours trophy cabinet use the game's winner-year binding. The no-map variant removes the trip overlay, its header cover and the corresponding setters. The underlying team selection and the start-match action remain in place.
+
+The checks compare rebuilt assets and archives, verify both tooltip bindings and confirm the three-template difference. Check rendering in a running match and hover over trophies in a save with several wins to confirm the visual result.
+
+To verify all three release packages, place the published R7.6 Setup-EN ZIP alongside the two rebuilt manual ZIPs. Run `python verify_release.py ../../../R7.5 ../../../new-R7.6`. See the [installer build guide](../rebuild/) to reproduce the executable.
 
 ## Rebuild R7.5
 
@@ -28,7 +47,7 @@ python build_r7_5.py package --patch path/to/new-R7.5 FM27-Comeback-Skin-27.2.0-
 
 R7.5 builds straight from R7.3 and reuses the R7.4 city index. Use the same database and localization inputs listed below. The six-file update applies to R7.3 and R7.4.
 
-Run `python verify_release.py path/to/R7.3/skin path/to/new-R7.5 path/to/archives` on all three ZIPs. The template comparison reads the original game files and checks nested control references. These checks run offline.
+Use [the R7.5 verifier](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/tree/R7.5/source/skin-build) to check the three historical ZIPs. The template comparison reads the original game files and checks nested control references. These checks run offline.
 
 ## Rebuild R7.4
 
