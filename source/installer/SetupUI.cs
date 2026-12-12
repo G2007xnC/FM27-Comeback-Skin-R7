@@ -8,10 +8,15 @@ using System.Security;
 internal sealed class SetupUI : Form {
     readonly TextBox game = new TextBox(), graphics = new TextBox();
     readonly Label status = new Label(), hint = new Label();
-    readonly CheckBox showMap = new CheckBox { Name="showMap", Text="Show pre-match map", Checked=true, AutoSize=true };
+    readonly RadioButton skipMap = new RadioButton { Name="skipMap", Text="&Skip map", Checked=true };
+    readonly RadioButton showMap = new RadioButton { Name="showMap", Text="&With map" };
     readonly CheckBox include = new CheckBox { Name="includePictures", Text="Also set up club, city, stadium and trophy pictures", Checked=true, AutoSize=true };
     readonly Button install = new Button { Name="install", Text="Install Skin" };
-    bool busy;
+    const string OriginalWithMap="b430256d2aeece1b5b4e140199baa2b26625ff0392da95e934e40e8c52e697d0";
+    const string OriginalNoMap="85b7c5f10c59cd6bbf6c21500324b5f75e01f3a531e0f7bb925a6d55afe2bb7e";
+    const string Fix1WithMap="e3390d4bbc28c92688a9148ad64eb432411d3c289dc81cb1715dc7357eb24830";
+    const string Fix1NoMap="a2a8b49628bf5080416af4d7bcfa27c3b557af5235273e7318e75b2e45caaafb";
+    bool busy, mapChosen, picturesChosen, detecting;
     string detectedFolder;
 
     void Add(Control c, int x, int y, int w, int h) {
@@ -27,7 +32,8 @@ internal sealed class SetupUI : Form {
         AutoScaleMode=AutoScaleMode.Dpi;
         Font=new Font("Segoe UI",10);
         StartPosition=FormStartPosition.CenterScreen;
-        ClientSize=new Size(656,435);
+        ClientSize=new Size(656,461);
+        AutoScroll=true;
         FormBorderStyle=FormBorderStyle.FixedDialog;
         MaximizeBox=false;
 
@@ -42,20 +48,34 @@ internal sealed class SetupUI : Form {
         Add(new Label {Text="Game folder (contains fm.exe)"},20,57,500,23);
         Add(game,20,82,502,28);
         Add(gameBrowse,530,79,105,31);
-        Add(showMap,20,124,605,26);
-        Add(hint,40,150,590,25);
-        Add(include,20,190,605,26);
-        Add(new Label {Text="FM27 graphics folder (extracted picture packs)"},20,220,500,23);
-        Add(graphics,20,245,502,28);
-        Add(picBrowse,530,242,105,31);
-        Add(install,20,292,152,36);
-        Add(restore,182,292,161,36);
-        Add(credits,530,292,105,36);
-        Add(pics,20,336,184,34);
-        Add(undo,214,336,222,34);
-        Add(status,20,387,615,44);
-        status.Text="Close FM27 before installing or switching versions.";
-        showMap.CheckedChanged+=delegate { UpdateHint(); };
+        var mapOptions=new GroupBox {Name="mapOptions",Text="Pre-match map",Font=new Font(Font,FontStyle.Bold)};
+        skipMap.SetBounds(16,23,205,26);
+        showMap.SetBounds(239,23,205,26);
+        skipMap.TabIndex=0;
+        showMap.TabIndex=1;
+        hint.Font=Font;
+        hint.SetBounds(13,54,586,25);
+        mapOptions.Controls.AddRange(new Control[]{skipMap,showMap,hint});
+        Add(mapOptions,20,122,615,86);
+        Add(include,20,221,605,26);
+        Add(new Label {Text="FM27 graphics folder (extracted picture packs)"},20,249,500,23);
+        Add(graphics,20,274,502,28);
+        Add(picBrowse,530,271,105,31);
+        Add(install,20,321,152,36);
+        Add(restore,182,321,161,36);
+        Add(credits,530,321,105,36);
+        Add(pics,20,365,184,34);
+        Add(undo,214,365,222,34);
+        Add(status,20,413,615,44);
+        foreach(var option in new[]{skipMap,showMap}) {
+            option.CheckedChanged+=delegate {
+                if(!detecting)mapChosen=true;
+                UpdateHint();
+            };
+            // A click on the already selected item is also an explicit preference.
+            option.Click+=delegate { mapChosen=true; };
+        }
+        include.Click+=delegate { picturesChosen=true; };
         game.Text=Installer.FindGame();
         graphics.Text=Pictures.LastFolder();
         DetectEdition();
@@ -85,8 +105,17 @@ internal sealed class SetupUI : Form {
         ResumeLayout(true);
     }
 
+    protected override void OnLoad(EventArgs e) {
+        base.OnLoad(e);
+        var area=Screen.FromControl(this).WorkingArea;
+        if(Width>area.Width || Height>area.Height) {
+            Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
+            CenterToScreen();
+        }
+    }
+
     void UpdateHint() {
-        hint.Text=showMap.Checked ? "The travel map appears before team selection."
+        hint.Text=showMap.Checked ? "Show the travel map before team selection."
                                   : "Go straight to team selection.";
     }
 
@@ -95,19 +124,23 @@ internal sealed class SetupUI : Form {
         string folder=game.Text.Trim();
         if(string.Equals(detectedFolder,folder,StringComparison.OrdinalIgnoreCase))return;
         detectedFolder=folder;
-        status.Text="Close FM27 before installing or switching versions.";
-        if(!Directory.Exists(folder))return;
+        string hash=null;
+        var catalog=Array.Find(Catalog.Files,e=>e.Path.EndsWith("/catalog.hash",StringComparison.Ordinal));
         try {
-            var catalog=Array.Find(Catalog.Files,e=>e.Path.EndsWith("/catalog.hash",StringComparison.Ordinal));
-            var file=new FileInfo(Path.Combine(folder,catalog.Path));
-            if(!file.Exists || file.Length!=32)return;
-            string hash=Installer.Hash(file.FullName);
-            if(hash==catalog.Skin || hash==catalog.NoMap) {
-                showMap.Checked=hash==catalog.Skin;
-                include.Checked=false;
-                status.Text="R7.6 detected. To switch versions, change the map option and click Install Skin.";
+            if(Directory.Exists(folder)) {
+                var file=new FileInfo(Path.Combine(folder,catalog.Path));
+                if(file.Exists && file.Length==32)hash=Installer.Hash(file.FullName);
             }
         } catch(IOException){} catch(UnauthorizedAccessException){} catch(SecurityException){}
+        bool withMap=hash==catalog.Skin || hash==OriginalWithMap || hash==Fix1WithMap;
+        bool installed=withMap || hash==catalog.NoMap || hash==OriginalNoMap || hash==Fix1NoMap;
+        detecting=true;
+        try {
+            if(!mapChosen)(withMap ? showMap : skipMap).Checked=true;
+            if(!picturesChosen)include.Checked=!installed;
+        } finally { detecting=false; }
+        status.Text=installed ? "Detected R7.6 "+(withMap?"with map.":"without map.")+" Select an option and click Install Skin."
+                              : "Close FM27 before installing or switching versions.";
     }
 
     void Run(int mode) {

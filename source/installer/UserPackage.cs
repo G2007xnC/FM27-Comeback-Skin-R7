@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Runtime.Versioning;
-[assembly:AssemblyFileVersion("7.6.0.0")]
+[assembly:AssemblyFileVersion("7.6.0.2")]
 [assembly:AssemblyInformationalVersion("R7.6")]
 [assembly:TargetFramework(".NETFramework,Version=v4.8")]
 internal static class UserPackage {
@@ -64,7 +64,7 @@ internal static class UserPackage {
         default:throw new InvalidDataException();
         }
         // Apply the optional record to the verified standard version in memory.
-        // Restoration always uses the stock path, regardless of the checkbox.
+        // Restoration always uses the stock path, regardless of the map option.
         if(install && !showMap && r[3]>0){
             if(Digest(bytes)!=Catalog.Files[i].Skin)throw new InvalidDataException("Invalid standard skin data.");
             bytes=ReadRecord(Open(key+"nomap"),bytes,r[3]);
