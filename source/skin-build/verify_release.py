@@ -92,8 +92,8 @@ def packages(folder):
               sha(archive.read("ComebackSkinSetup.exe")) == expected["installer_sha256"], "Installer")
     for key, filename in VERSIONS.items():
         check(sha((folder / filename).read_bytes()) == {
-            "r7_6": "08efed7de15909e6b59c7944a18a77dac82def8b4c3a8b8645003377ecb864af",
-            "r7_6_no_map": "3e9f37689d839136c65b39e0106bd0f2d46a25b75be0caccbf733a150fd2ae16",
+            "r7_6": "3f0d51147fe5722c6c8795315491032e2dd7e29ed44a34578ffd945854902178",
+            "r7_6_no_map": "eb924a0927b5486b0bfe9ba98bbdd029faec72ad3cc5dbc17819ba95af9ea151",
         }[key], filename)
 
 

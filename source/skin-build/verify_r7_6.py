@@ -35,16 +35,22 @@ def check_styles(source, result):
     extra = rules[-2:]
     del rules[-2:]
     check(sheet == read(old, key), "Existing styles or map rules changed")
-    common = [("main-menu-layer-body", 3), (BACKDROP, 3)]
-    frame = [("Card-frame", 6), ("fmet-report-frame", 3)]
-    for i, (rule, tail) in enumerate(zip(extra, [[], frame], strict=True)):
-        selector, = rule["m_ComplexSelectors"]
-        path = selector["m_Selectors"]
-        check(selector["ruleIndex"] == len(rules) + i and selector["m_Specificity"] == [21, 131][i],
-              "Rule order or specificity")
-        check([s["m_PreviousRelationship"] for s in path] == [[0, 2], [0, 2, 2]][i] and
-              [[(p["m_Value"], p["m_Type"]) for p in s["m_Parts"]] for s in path] ==
-              [[common[0]], [common[1]]] + ([tail] if tail else []), "Unexpected selector scope")
+    selection = ("ios-team-selection", "fmet-match-page")
+    dismissed = [(0, selection), (1, ("fmet-trip-done",))]
+    frame = [(2, ("#Card-frame", "fmet-report-frame"))]
+    expected = [
+        [(31, [(0, (*selection, BACKDROP))]), (31, dismissed)],
+        [(131, [(0, ("fmet-match-page", BACKDROP))] + frame), (141, dismissed + frame)],
+    ]
+    for i, rule in enumerate(extra):
+        for selector, (score, path) in zip(rule["m_ComplexSelectors"], expected[i], strict=True):
+            check(selector["ruleIndex"] == len(rules) + i and selector["m_Specificity"] == score,
+                  "Rule order or specificity")
+            for part, (relation, keys) in zip(selector["m_Selectors"], path, strict=True):
+                check(part["m_PreviousRelationship"] == relation and
+                      [(p["m_Value"], p["m_Type"]) for p in part["m_Parts"]] ==
+                      [(key.lstrip("#"), 6 if key.startswith("#") else 3) for key in keys],
+                      "Unexpected selector scope")
         props = {p["m_Id"]: p["m_Values"] for p in rule["m_Properties"]}
         check(set(props) == ({0x70000, 0x10008} if i else {0x70000}), "Unexpected frame properties")
         color, = props[0x70000]
@@ -128,12 +134,12 @@ def check_release(source, release):
             unmark(tree)
             check(tree == read(old, name), "Unexpected match change " + name)
         skip = version == "r7_6_no_map"
-        old, new = compare_objects(source, root, WORLD, {CLUB, ROW, CARD, SELECT} | (set(TRIP) if skip else set()))
+        old, new = compare_objects(source, root, WORLD, {CLUB, ROW, CARD} | (set(TRIP) if skip else set()))
         check_tips(old, new, common)
         for name in TRIP:
             before, after = read(old, name), read(new, name)
             check_graph(after)
-            if name == SELECT:
+            if skip and name == SELECT:
                 unmark(after)
             if skip:
                 raw = named(new, name).get_raw_data()
@@ -145,7 +151,7 @@ def check_release(source, release):
                 if name == SELECT:
                     before["m_Usings"] = [u for u in before["m_Usings"] if u["alias"] == "RevampTacticalPlanner"]
             check(after == before, "Unexpected change to selection or navigation " + name)
-        print("PASS", version, "14 files, catalog, five page roots, both trophy tooltips, map state",
+        print("PASS", version, "14 files, catalog, report backgrounds, both trophy tooltips, map state",
               sha((release / archive).read_bytes()))
     check({Path(r["path"]) for r in MANIFEST if r["r7_6"] != r["r7_6_no_map"]} ==
           {PLATFORM / WORLD, AA / "catalog.bin", AA / "catalog.hash"}, "Variant mismatch")

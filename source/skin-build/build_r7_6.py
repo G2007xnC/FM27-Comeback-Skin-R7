@@ -67,24 +67,30 @@ def surfaces(items):
         check(prop["m_Id"] == 0x70000 and value["m_ValueType"] == 4 and
               sheet["colors"][value["valueIndex"]]["a"] == alpha, "Backdrop color changed")
 
-    def append(groups, declarations):
+    def selector(groups):
         chain = []
         score = 1
-        for group in groups:
+        for relation, group in groups:
             parts = []
             for key in group:
                 is_id = key.startswith("#")
                 score += 100 if is_id else 10
                 parts.append({"m_Value": key.lstrip("#"), "m_Type": 6 if is_id else 3})
-            chain.append({"m_PreviousRelationship": 2 if chain else 0, "m_Parts": parts})
-        selector = {"m_Selectors": chain, "m_Specificity": score, "ruleIndex": len(rules)}
-        rules.append({"m_ComplexSelectors": [selector], "m_Properties": declarations, "line": -1})
+            chain.append({"m_PreviousRelationship": relation, "m_Parts": parts})
+        return {"m_Selectors": chain, "m_Specificity": score, "ruleIndex": len(rules)}
 
-    # Draw the skin color once, on the full-size page under all grid cells.
-    # The unbound legacy SIImage must not receive the 27.2 tint shader.
-    scope = [("main-menu-layer-body",), (BACKDROP,)]
-    append(scope, [solid])
-    append(scope + [("#Card-frame", "fmet-report-frame")], [reset, clear])
+    # Only team selection receives a solid fill. In the map edition the
+    # existing direct child carries fmet-trip-done once the map closes.
+    page = "fmet-match-page"
+    skip = [(0, ("ios-team-selection", page, BACKDROP))]
+    dismissed = [(0, ("ios-team-selection", page)), (1, ("fmet-trip-done",))]
+    rules.append({"m_ComplexSelectors": [selector(skip), selector(dismissed)],
+                  "m_Properties": [solid], "line": -1})
+    # Keep the stadium visible through report gaps and clear legacy frame tint.
+    marked = [(0, (page, BACKDROP))]
+    frame = [(2, ("#Card-frame", "fmet-report-frame"))]
+    rules.append({"m_ComplexSelectors": [selector(marked + frame), selector(dismissed + frame)],
+                  "m_Properties": [reset, clear], "line": -1})
     return [(obj, sheet)]
 
 
@@ -182,15 +188,15 @@ def trophies(items):
 
 def edit_world(items, no_map):
     yield from trophies(items)
+    if not no_map:
+        return
     for name in TRIP:
-        if name == SELECT or no_map:
-            obj = named(items, name)
-            tree = obj.read_typetree()
-            if no_map:
-                remove_trip(tree, name)
-            if name == SELECT:
-                mark(tree)
-            yield obj, tree
+        obj = named(items, name)
+        tree = obj.read_typetree()
+        remove_trip(tree, name)
+        if name == SELECT:
+            mark(tree)
+        yield obj, tree
 
 
 def edit_match(items):

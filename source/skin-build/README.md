@@ -23,7 +23,7 @@ python verify_r7_1.py ../../../new-R7.6/r7_6
 python verify_r7_1.py ../../../new-R7.6/r7_6_no_map
 ```
 
-The output contains two full manual ZIPs and their unpacked trees. Both variants draw a solid background at five menu roots and reset the frame material only under those roots. The club overview and Honours trophy cabinet use the game's winner-year binding. The no-map variant removes the trip overlay, its header cover and the corresponding setters. The underlying team selection and the start-match action remain in place.
+The output contains two full manual ZIPs and their unpacked trees. The map edition keeps the three R7.5 travel templates intact. The opaque team selection background appears after the map closes or immediately in the no-map edition. Both editions clear the frame tint without placing a solid fill behind the half-time or full-time report. The club overview and Honours trophy cabinet use the game's winner-year binding. The no-map variant removes the trip overlay, its header cover and the corresponding setters. The underlying team selection and the start-match action remain in place.
 
 The checks compare rebuilt assets and archives, verify both tooltip bindings and confirm the three-template difference. Check rendering in a running match and hover over trophies in a save with several wins to confirm the visual result.
 
