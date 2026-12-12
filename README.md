@@ -1,30 +1,44 @@
-# FM27 Comeback Skin 1.9.6 — unofficial 27.2.0 update (R7.5)
+# FM27 Comeback Skin 1.9.6 — unofficial 27.2.0 update (R7.6)
 
-An English installer and a complete copy of the 14 skin files for **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/).
+For **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/).
 
-## Install
+## Choose one download
 
-| R7.5 download | Contents |
+| Download | What you get |
 | --- | --- |
-| [Manual ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.5/FM27-Comeback-Skin-27.2.0-R7.5.zip) | The 14 ready-to-use skin files under `fm_Data/` |
-| [English installer ZIP](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.5/FM27-Comeback-Skin-27.2.0-R7.5-Setup-EN.zip) | `ComebackSkinSetup.exe`, with optional picture mapping and restoration |
-| [Update from R7.4](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.5/FM27-Comeback-Skin-27.2.0-R7.5-Update-from-R7.4.zip) | Six files for R7.3 or R7.4. Both full downloads above already include this update. |
+| [English installer](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6-Setup-EN.zip) | Choose either version in the installer. Includes optional picture setup and restore. |
+| [Manual ZIP with map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6.zip) | Show the travel map before team selection. |
+| [Manual ZIP without map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/R7.6/FM27-Comeback-Skin-27.2.0-R7.6-No-PreMatch-Map.zip) | Go straight to team selection. |
 
-**Manual installation.** Close Football Manager 27, back up the 14 matching files and extract the manual ZIP into the game folder containing `fm.exe`. If you are upgrading, keep your original stock backup. See the [manual installation and restore instructions](MANUAL-INSTALL.md).
+Each manual ZIP contains all 14 files. The installer includes both versions and works on its own.
 
-**English installer**
+## Changes in R7.6
 
-1. Close Football Manager 27. Download the English installer ZIP above and extract `ComebackSkinSetup.exe`.
-2. Open the installer and select the game folder containing `fm.exe`.
-3. To use existing club, city, stadium or trophy picture packs, leave the picture option enabled and select the graphics folder containing your extracted packs. You can turn this off when installing only the skin.
-4. Select **Install Skin**. The installer checks the game executable and asset versions. If it rejects a file, stop and check the game version and any other installed skin.
+- Team selection and the half-time and full-time reports use one solid background to prevent stray lettering and uneven transparency between panels.
+- Hover over a trophy or competition logo on the club overview or in the Honours cabinet to see the years the club won that competition. The years come from the current save.
+- You can switch the pre-match map on or off without uninstalling the skin. Both variants keep team selection and the start-match action.
 
-| R7.5 file | SHA-256 |
+## Install or switch versions
+
+Close FM and keep a backup of the 14 original files.
+
+1. Extract `ComebackSkinSetup.exe` and select the game folder containing `fm.exe`.
+2. Leave **Show pre-match map** checked to keep the map. Clear it to go straight to team selection. Setup detects an existing R7.6 installation and selects its current setting.
+3. To map existing picture packs, enable the picture option and select their graphics folder. Leave it off to keep your current picture mappings.
+4. Click **Install Skin**. To switch later, change the map option and click **Install Skin** again. **Restore Original** restores all 14 stock files. **Restore Picture Mappings** is also available separately.
+
+For manual installation, extract one manual ZIP into the folder containing `fm.exe`, merge `fm_Data` and replace all 14 files. See [manual installation and restore](MANUAL-INSTALL.md).
+
+## Checksums
+
+| File | SHA-256 |
 | --- | --- |
-| Manual ZIP | `4450b422e762a4b7d8b714e42dcbadba8b06d80a5ddeb70bf57d229a01716836` |
-| English installer ZIP | `42029123175e07d474078970b4eeb11058a1a2b46c906fd8508903ad6b575016` |
-| Extracted `ComebackSkinSetup.exe` | `e0d444b484022fa14d987453bd666eb10c5bda610571dc5e6694555af8a0b4e5` |
-| Update from R7.4 | `5fe7e698e4b32aaa6041ed7de36bc57c90ac6fb9c163f514e348a9e9161f0e2d` |
+| English installer | `7ea92c687245d68393e84d8d13dd919578ab9ae838ec975a43ded7e9d704aa8c` |
+| Manual ZIP with map | `08efed7de15909e6b59c7944a18a77dac82def8b4c3a8b8645003377ecb864af` |
+| Manual ZIP without map | `3e9f37689d839136c65b39e0106bd0f2d46a25b75be0caccbf733a150fd2ae16` |
+| Extracted `ComebackSkinSetup.exe` | `f1e1372b64d1195fe48eb804255b2bdb335b4494e259b6f8897873cb5ddadfc7` |
+
+Offline checks covered both skin builds, navigation, tooltip bindings, installer switching and restoration. Rendering and hover behaviour still need confirmation in a running game.
 
 ## Source and licenses
 
@@ -32,18 +46,18 @@ The R7 contributors' installer source and build tools are available under the [M
 
 - [Edit the whole skin locally](source/skin-build/README.md). Export objects across all 12 bundles, make changes and rebuild a complete 14-file skin. The guide identifies which historical inputs are still unavailable, including the original author's Unity project.
 - [Rebuild the earlier compatibility repairs](source/history/README.md). With the matching R3 baseline and the original v1.9.6 skin files, the documented steps cover R3 through R7.
-- [Rebuild R7.5 from R7.3](source/skin-build/README.md#rebuild-r75) and check all 14 output files against the published SHA-256 values.
-- [Rebuild the installer from separate inputs](source/rebuild/README.md), then [verify it against the published R7.5 installer](source/rebuild/verification.md). The build and comparison can be performed without running the installer.
+- [Rebuild both R7.6 skins from R7.5](source/skin-build/README.md#rebuild-both-r76-packages) and verify every file in both ZIPs.
+- [Rebuild the installer from separate inputs](source/rebuild/README.md), then [verify it against the published R7.6 installer](source/rebuild/verification.md). The build and comparison can be performed without running the installer.
 
 ## Contents
 
 | Location | Contents |
 | --- | --- |
-| [release](release/) | R7.5 downloads and their checksums |
-| [skin](skin/) | The 14 released skin files in their game-relative paths |
+| [release](release/) | R7.6 downloads and their checksums |
+| [skin](skin/) | The 14 standard R7.6 files with the map, in their game-relative paths |
 | [source/installer](source/installer/) | All seven C# source files used for the release and its Windows application manifest |
 | [source/stadium](source/stadium/) | The stadium change, an asset rebuild script, its prerequisites and scope |
-| [manifests/assets.json](manifests/assets.json) | SHA-256 for each matching R5, R7, R7.1, R7.2, R7.3, R7.4 and R7.5 skin file |
+| [manifests/assets.json](manifests/assets.json) | SHA-256 for both R7.6 variants and earlier versions |
 | [SHA256SUMS](SHA256SUMS) | SHA-256 inventory using paths relative to this directory |
 | [THIRD_PARTY_NOTICE.md](THIRD_PARTY_NOTICE.md) | Attribution and current permission status |
 | [Original Windows 1.9.6 file review](evidence/original-windows-1.9.6.md) | Local file hashes, static review and the limits of the available evidence |
@@ -52,7 +66,8 @@ The repository includes the released skin resources for inspection. Save games, 
 
 ## Releases
 
-- [R7.5 release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.5)
+- [R7.6 release notes](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.6)
+- [Previous R7.5 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.5)
 - [Previous R7.4 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.4)
 - [Previous R7.3 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.3)
 - [Previous R7.2 release](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/tag/R7.2)
