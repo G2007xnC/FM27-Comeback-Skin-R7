@@ -2,8 +2,6 @@
 
 For **Football Manager 27, Windows Steam, version 27.2.0**. The original Comeback Skin is by [FM Extra Time](https://fmextratime.com/downloads/comeback-skin/).
 
-**Updated R7.6** replaces the withdrawn build. Use the downloads below or the `v7.6` source tag. The Windows installer file version is `7.6.0.2`.
-
 ## Choose one download
 
 | Download | What you get |
@@ -13,12 +11,6 @@ For **Football Manager 27, Windows Steam, version 27.2.0**. The original Comebac
 | [Manual ZIP without map](https://github.com/G2007xnC/FM27-Comeback-Skin-R7/releases/download/v7.6/FM27-Comeback-Skin-27.2.0-R7.6-No-PreMatch-Map.zip) | Go straight to team selection. |
 
 Each manual ZIP contains all 14 files. The installer includes both versions and works on its own.
-
-## Changes in R7.6
-
-- The team selection screen uses a solid background to cover stray text. The travel map keeps its R7.5 layout and Continue button. Half-time and full-time reports keep the stadium visible through the background.
-- Hover over a trophy or competition logo on the club overview or in the Honours cabinet to see the years the club won that competition. The years come from the current save.
-- You can switch the pre-match map on or off without uninstalling the skin. Both variants keep team selection and the start-match action.
 
 ## Install or switch versions
 
