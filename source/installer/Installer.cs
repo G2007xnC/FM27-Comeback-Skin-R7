@@ -30,7 +30,7 @@ internal sealed class Entry {
     }
 }
 internal static class Installer {
-    internal const string GameHash="0f9e23144b3f79d28641a21090781c80960f9921e078ecc466850778a00c4547";
+    internal const string GameHash="d843c9ecf27056198a91bebc6037cc63e7eff6d0b3cca77dff23c81c93f2014f";
     internal static string Hash(string file) {
         using(var s=File.OpenRead(file)) using(var h=SHA256.Create())
             return BitConverter.ToString(h.ComputeHash(s)).Replace("-","").ToLowerInvariant();
@@ -52,31 +52,58 @@ internal static class Installer {
                 throw new IOException("Save your game and exit FM27 before continuing.");
         }
     }
+    static string SteamValue(string manifest,string key) {
+        return Regex.Match(manifest,"\""+key+"\"\\s+\"([^\"]+)\"",RegexOptions.IgnoreCase).Groups[1].Value;
+    }
+    static string CheckBuild(string game,string exeHash) {
+        bool known=exeHash==GameHash;
+        var parent=Directory.GetParent(game);
+        string manifest="";
+        if(parent!=null && parent.Parent!=null && parent.Name.Equals("common",StringComparison.OrdinalIgnoreCase)){
+            string acf=Path.Combine(parent.Parent.FullName,"appmanifest_4530370.acf");
+            if(File.Exists(acf)) { CheckPath(acf); manifest=File.ReadAllText(acf); }
+        }
+        if(known && manifest=="")return "";
+        string build=SteamValue(manifest,"buildid"),target=SteamValue(manifest,"TargetBuildID");
+        int id;
+        if(int.TryParse(build,out id) && SteamValue(manifest,"appid")=="4530370" &&
+           SteamValue(manifest,"StateFlags")=="4" && (target=="" || target=="0" || target==build) &&
+           SteamValue(manifest,"installdir").Equals(Path.GetFileName(game.TrimEnd('\\','/')),StringComparison.OrdinalIgnoreCase)){
+            if(known && id==27314995)return "";
+            if(id>27314995){
+                string metadata=Path.Combine(game,@"fm_Data\globalgamemanagers");
+                CheckPath(metadata);
+                if(new FileInfo(metadata).Length<4194304 &&
+                   Regex.IsMatch(Encoding.ASCII.GetString(File.ReadAllBytes(metadata)),@"\x0027\.\d+\.\d+\.\d+\x00"))
+                    return build;
+            }
+        }
+        if(!known)throw new IOException("The game executable does not match the supported Windows Steam build. No files were changed.");
+        throw new IOException("Steam reports a different game build. No files were changed.");
+    }
     internal static int Apply(string target,bool install,bool showMap,Action<string> report) {
         string game=Path.GetFullPath(target),exe=Path.Combine(game,"fm.exe");
 
         CheckPath(exe);Closed(exe);
-        if(Hash(exe)!=GameHash) throw new IOException("The game executable does not match the supported Windows Steam build. No files were changed.");
-        var parent=Directory.GetParent(game);
-        if(parent!=null && parent.Parent!=null && parent.Name.Equals("common",StringComparison.OrdinalIgnoreCase)){
-            string acf=Path.Combine(parent.Parent.FullName,"appmanifest_4530370.acf");
-            if(File.Exists(acf)){
-                var m=Regex.Match(File.ReadAllText(acf),"\"buildid\"\\s+\"([0-9]+)\"",RegexOptions.IgnoreCase);
-                if(m.Success && m.Groups[1].Value!="27154886") throw new IOException("Steam reports a different game build. No files were changed.");
-            }
-        }
+        string exeHash=Hash(exe), laterBuild=CheckBuild(game,exeHash);
+        bool stock=true,withMap=true,noMap=true;
         var entries=Catalog.Files;var before=new string[entries.Length];var changes=new List<int>();
         for(int i=0;i<entries.Length;i++){
             var e=entries[i];string dst=Path.Combine(game,e.Path),want=e.Target(install,showMap);
             report("Checking "+Path.GetFileName(e.Path));CheckPath(dst);
 
             before[i]=Hash(dst);
+            stock &= before[i]==e.Stock;
+            withMap &= before[i]==e.Skin;
+            noMap &= before[i]==e.NoMap;
             if(before[i]!=want){
                 if(!e.Recognizes(before[i]))
                     throw new IOException("This game file belongs to another build or mod. Back up that mod and restore its original files first.\n"+e.Path);
                 changes.Add(i);
             }
         }
+        if(laterBuild!="" && !(stock || withMap || noMap))
+            throw new IOException("Steam reports a different game build. No files were changed.");
         if(changes.Count==0)return 0;
         // Update the catalog only after the bundles. These scratch files never enter saves or Documents.
         changes.Sort(delegate(int x,int y){bool a=entries[x].Path.EndsWith(".bundle"),b=entries[y].Path.EndsWith(".bundle");return a==b?x.CompareTo(y):(a?-1:1);});
@@ -89,6 +116,9 @@ internal static class Installer {
                 if(Hash(staged)!=(e.Target(install,showMap)))throw new IOException("A staged file failed its integrity check.");
             }
             Closed(exe);
+            CheckPath(exe);
+            if(Hash(exe)!=exeHash || CheckBuild(game,exeHash)!=laterBuild)
+                throw new IOException("Game files changed while setup was preparing the update.");
             for(int i=0;i<entries.Length;i++){
                 if(Hash(Path.Combine(game,entries[i].Path))!=before[i])
                     throw new IOException("Game files changed while setup was preparing the update.");

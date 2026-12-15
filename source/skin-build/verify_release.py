@@ -6,7 +6,8 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-from build_r7_6 import VERSIONS
+from build_27_2_1 import DIALOG, EDITIONS, PREFIX, compare_objects, verify
+from build_r7_6 import TRIP
 from build_r7_2 import match_geometry, player_header, rule
 from build_r7_3 import FRAME, PITCH
 from pipeline import AA, MANIFEST, PLATFORM, STYLE, WORLD
@@ -85,26 +86,29 @@ def styles(root):
 
 def packages(folder):
     expected = json.loads((HERE.parent / "rebuild/expected.json").read_bytes())
-    setup = folder / "FM27-Comeback-Skin-27.2.0-R7.6-Setup-EN.zip"
+    setup = folder / (PREFIX + "-Setup-EN.zip")
     check(sha(setup.read_bytes()) == expected["release_zip_sha256"], "Installer ZIP")
     with ZipFile(setup) as archive:
         check(archive.namelist() == ["ComebackSkinSetup.exe"] and
               sha(archive.read("ComebackSkinSetup.exe")) == expected["installer_sha256"], "Installer")
-    for key, filename in VERSIONS.items():
-        check(sha((folder / filename).read_bytes()) == {
-            "r7_6": "3f0d51147fe5722c6c8795315491032e2dd7e29ed44a34578ffd945854902178",
-            "r7_6_no_map": "eb924a0927b5486b0bfe9ba98bbdd029faec72ad3cc5dbc17819ba95af9ea151",
-        }[key], filename)
+    for key, suffix in EDITIONS.items():
+        verify(folder / key, key + "_2721")
+        with ZipFile(folder / (PREFIX + suffix)) as archive:
+            check(archive.namelist() == sorted(r["path"] for r in MANIFEST) and
+                  all(archive.read(name) == (folder / key / name).read_bytes()
+                      for name in archive.namelist()), "Manual ZIP")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("baseline", type=Path, help="published R7.5 skin")
-    parser.add_argument("release", type=Path, help="R7.6 build output including the published installer ZIP")
+    parser.add_argument("baseline", type=Path, help="published R7.6 skin")
+    parser.add_argument("release", type=Path, help="R7.6.1 build output including the published installer ZIP")
     args = parser.parse_args()
     packages(args.release)
-    subprocess.run([sys.executable, HERE / "verify_r7_6.py", args.baseline, args.release], check=True)
-    for key in VERSIONS:
+    verify(args.baseline, "r7_6")
+    compare_objects(args.baseline, args.release / "r7_6", WORLD, {DIALOG})
+    compare_objects(args.release / "r7_6", args.release / "r7_6_no_map", WORLD, set(TRIP))
+    for key in EDITIONS:
         root = args.release / key
         game_files(root)
         styles(root)

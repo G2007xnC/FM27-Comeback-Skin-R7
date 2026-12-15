@@ -1,12 +1,12 @@
-# R7.6 installer verification
+# R7.6.1 installer verification
 
-The English installer ZIP contains only `ComebackSkinSetup.exe`, file version `7.6.0.2`, product version `R7.6`.
+The English installer ZIP contains only `ComebackSkinSetup.exe`, file version `7.6.1.0`, product version `R7.6.1`.
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Installer ZIP | `961dc70f21052fb41dd8349945cbbd19d79f994bdda7fe3301143e59528638af` |
-| Released EXE | `a81c9446d4bc08ebdfbe75587eaaeaea608098d4a2d9fa90fce8ea1b4c15e686` |
-| EXE after normalizing compiler timestamp and module identifiers | `1c9ab5fdab60b0640c5c60013c68c65c17fae6facb6562798ac41c05e9a7904b` |
+| Installer ZIP | `e928e4c1cacf7b1851b2412e95846dc007d6e2050329625996d0fb6ed129eb5e` |
+| Released EXE | `c18728123dbc63b6f8446f4a005d29f5da8e419a80bdecb3dee022206e26a6e9` |
+| EXE after normalizing compiler timestamp and module identifiers | `f025a5ffcc534080153daa9f8db877c2c294c49be0198dcf6fce3b5e88c5f751` |
 
 The installer contains 28 compressed resources. The [build steps](README.md) check the inputs, resource hashes and reconstruction plans. The [resource reader](../installer/Export-LinkedResources.ps1) checks the released ZIP and embedded resources against [expected.json](expected.json) without running setup.
 

@@ -27,7 +27,7 @@ internal sealed class SetupUI : Form {
 
     internal SetupUI() {
         SuspendLayout();
-        Text="FM27 Comeback Skin Setup  |  R7.6";
+        Text="FM27 Comeback Skin Setup  |  R7.6.1";
         AutoScaleDimensions=new SizeF(96F,96F);
         AutoScaleMode=AutoScaleMode.Dpi;
         Font=new Font("Segoe UI",10);
@@ -44,7 +44,7 @@ internal sealed class SetupUI : Form {
         var undo=new Button {Text="Restore Picture Mappings"};
         var credits=new Button {Text="Credits"};
         Add(new Label {Text="Comeback Skin 1.9.6",Font=new Font("Segoe UI",13,FontStyle.Bold)},20,15,300,30);
-        Add(new Label {Text="Windows Steam 27.2.0  |  R7.6",TextAlign=ContentAlignment.MiddleRight},333,16,300,25);
+        Add(new Label {Text="Windows Steam 27.2.1  |  R7.6.1",TextAlign=ContentAlignment.MiddleRight},333,16,300,25);
         Add(new Label {Text="Game folder (contains fm.exe)"},20,57,500,23);
         Add(game,20,82,502,28);
         Add(gameBrowse,530,79,105,31);
@@ -132,14 +132,15 @@ internal sealed class SetupUI : Form {
                 if(file.Exists && file.Length==32)hash=Installer.Hash(file.FullName);
             }
         } catch(IOException){} catch(UnauthorizedAccessException){} catch(SecurityException){}
-        bool withMap=hash==catalog.Skin || hash==OriginalWithMap || hash==Fix1WithMap;
-        bool installed=withMap || hash==catalog.NoMap || hash==OriginalNoMap || hash==Fix1NoMap;
+        bool current=hash==catalog.Skin || hash==catalog.NoMap;
+        bool withMap=hash==catalog.Skin || hash=="bf7707517c8ed49ee1ace3de510b4470bfe63cb4efe18f00df44414894e578be" || hash==OriginalWithMap || hash==Fix1WithMap;
+        bool installed=withMap || hash==catalog.NoMap || hash=="e8c451310cfce3f84d4a40d0cbb61f36720bfe281b0a9e448ae0aa6959275e51" || hash==OriginalNoMap || hash==Fix1NoMap;
         detecting=true;
         try {
             if(!mapChosen)(withMap ? showMap : skipMap).Checked=true;
             if(!picturesChosen)include.Checked=!installed;
         } finally { detecting=false; }
-        status.Text=installed ? "Detected R7.6 "+(withMap?"with map.":"without map.")+" Select an option and click Install Skin."
+        status.Text=installed ? (current?"Detected R7.6.1 ":"Detected R7.6 ")+(withMap?"with map.":"without map.")+" Select an option and click Install Skin."
                               : "Close FM27 before installing or switching versions.";
     }
 
@@ -165,7 +166,7 @@ internal sealed class SetupUI : Form {
             if(!string.IsNullOrWhiteSpace(gameDir))Installer.Closed(Path.GetFullPath(Path.Combine(gameDir,"fm.exe")));
             if(skin) {
                 int count=Installer.Apply(gameDir,adding,withMap,log);
-                finished=adding ? "R7.6 is installed "+(withMap?"with the pre-match map.":"without the pre-match map.")
+                finished=adding ? "R7.6.1 is installed "+(withMap?"with the pre-match map.":"without the pre-match map.")
                                 : "The original game files are restored.";
                 if(count==0)finished+=" Game files were already in the requested state.";
             }
