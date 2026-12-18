@@ -16,7 +16,11 @@
     "r7_6_no_map": "03c0f8e4575e8a36ccc628231ec0aa3b908995236946ee193222d62a33bbfedc",
     "stock_2721": "b4ab08fdc9ef7185547ab8a37c2c7304f4ae243d667991b2840aaeb66459a8d8",
     "r7_6_2721": "d750386e47da61786a6554a3f08b6649d8ed6d1d7d3b46661958422c3d70bcf6",
-    "r7_6_no_map_2721": "3e9c17d8436fc5ddc023ca62e7a37a45ce4de7457ae322b350c4ada2e670c329"
+    "r7_6_no_map_2721": "3e9c17d8436fc5ddc023ca62e7a37a45ce4de7457ae322b350c4ada2e670c329",
+    "r7_6_2": "cc8a0ade6ba9d50c30b3c27133638ae4e341d3a11f28937a086e17743eb7a287",
+    "r7_6_2_no_map": "55edf09940e541392675438f3a1a6f0e145f60d07974a599373c66191ad79c96",
+    "r7_6_2_scoreboard": "6e96ddff214beaa5c7ece89b9d1781dbe9e553d86112742964362ccd7c53a1ce",
+    "r7_6_2_no_map_scoreboard": "2fab596318b2b8961efb4a97db0a86f203278befbde06f6550765dc6df92d2d7"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/catalog.hash",
@@ -35,7 +39,11 @@
     "r7_6_no_map": "e8c451310cfce3f84d4a40d0cbb61f36720bfe281b0a9e448ae0aa6959275e51",
     "stock_2721": "b0eae2c4dc3658b5ab4555018e25c6367468822ec72492b793c975715bf47545",
     "r7_6_2721": "671421e53d43fed245f8175102b5dacb10e4b44c70476828d10257790667e55b",
-    "r7_6_no_map_2721": "235a72b9df509cd078ea664f125aa348b657f4132a9c98356dc8f06cec8b0196"
+    "r7_6_no_map_2721": "235a72b9df509cd078ea664f125aa348b657f4132a9c98356dc8f06cec8b0196",
+    "r7_6_2": "a2755c37762d8310014ba9106dae793faa7e04ac771ba069f7baf7abe11695a9",
+    "r7_6_2_no_map": "6d91be38a316905952b08ec1a5eb49e7e5af381e05b894ca890af0cb337788db",
+    "r7_6_2_scoreboard": "c37539622e811211495860b9adb005c4c90f3c70863b57bdb7184f481fe42a62",
+    "r7_6_2_no_map_scoreboard": "d6a09dfa0fd782c2f8c63b5c3121ba3e107d05be668e11c4a404aa0efa0d512e"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/gamemodules_assets_gameworld.bundle",
@@ -54,7 +62,11 @@
     "r7_6_no_map": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
     "stock_2721": "3acccc8a0835508e9031239beade7610b19f3523058a0de423656507854c02c2",
     "r7_6_2721": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
-    "r7_6_no_map_2721": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49"
+    "r7_6_no_map_2721": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_6_2": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_6_2_no_map": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_6_2_scoreboard": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49",
+    "r7_6_2_no_map_scoreboard": "688710571f026d2f683b36a32c40079d350de347ad9f03644d2563d2d3a98c49"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/gamemodules_assets_gameworldmatch.bundle",
@@ -73,7 +85,11 @@
     "r7_6_no_map": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
     "stock_2721": "a5d1d9c1a951b5bd4644f03d7c5335e2e8ecb60210acbeb5e1ef34f62a1ce305",
     "r7_6_2721": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
-    "r7_6_no_map_2721": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d"
+    "r7_6_no_map_2721": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_6_2": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_6_2_no_map": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_6_2_scoreboard": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d",
+    "r7_6_2_no_map_scoreboard": "4783b77a4ff75eb7a193037d6f952e50d483e04417e968236b55ec30d4572f5d"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-globalnavigation_assets_all.bundle",
@@ -92,7 +108,11 @@
     "r7_6_no_map": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
     "stock_2721": "44c44593a6b752517174ad6d5820fb0520174a67663ab7ced78b9f8e86e89317",
     "r7_6_2721": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
-    "r7_6_no_map_2721": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0"
+    "r7_6_no_map_2721": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_6_2": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_6_2_no_map": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_6_2_scoreboard": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0",
+    "r7_6_2_no_map_scoreboard": "d8668a89cbecaa66cdc8112b7319ce6b014b1de0b15c4daf623a366bf9a81cd0"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-panelids_assets_all.bundle",
@@ -111,7 +131,11 @@
     "r7_6_no_map": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
     "stock_2721": "2a6070c26076493975b49839699a43cd145191909ec158972d53b0e539e401ea",
     "r7_6_2721": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
-    "r7_6_no_map_2721": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690"
+    "r7_6_no_map_2721": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_6_2": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_6_2_no_map": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_6_2_scoreboard": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690",
+    "r7_6_2_no_map_scoreboard": "1aeeb5f532646a60a620b4fbb23a04c80812d26af19597768e80d2d289c4b690"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-styles_assets_common.bundle",
@@ -130,7 +154,11 @@
     "r7_6_no_map": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
     "stock_2721": "71afe94ade50ab61ef30814bdc9693a5dac30c1dc8a25270b85fa698c3668817",
     "r7_6_2721": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
-    "r7_6_no_map_2721": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a"
+    "r7_6_no_map_2721": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_6_2": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_6_2_no_map": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_6_2_scoreboard": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a",
+    "r7_6_2_no_map_scoreboard": "87121fdce08f8894be1d4c0a574039af4ebbf5a50d56c2d3d7d45dc4d572fa3a"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-styles_assets_default.bundle",
@@ -149,7 +177,11 @@
     "r7_6_no_map": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8",
     "stock_2721": "d42b04aa0c576133d4a8ec1f8cb6409d2b652c5b23f60204ef681991f922d9c4",
     "r7_6_2721": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8",
-    "r7_6_no_map_2721": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8"
+    "r7_6_no_map_2721": "c05d19e4b7d78e22a98bb24b61647b39cd886c6d232927332d09c8419d0117e8",
+    "r7_6_2": "bd42d14ade27a9f0bf10835856f2a606a7b23610e3bb28a47850b9847804f321",
+    "r7_6_2_no_map": "bd42d14ade27a9f0bf10835856f2a606a7b23610e3bb28a47850b9847804f321",
+    "r7_6_2_scoreboard": "bd42d14ade27a9f0bf10835856f2a606a7b23610e3bb28a47850b9847804f321",
+    "r7_6_2_no_map_scoreboard": "bd42d14ade27a9f0bf10835856f2a606a7b23610e3bb28a47850b9847804f321"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tablefactories_assets_all.bundle",
@@ -168,7 +200,11 @@
     "r7_6_no_map": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
     "stock_2721": "633818c240cd3602f8e43efa7a8adf04d620530d800e2b3cafe9c96673c8f134",
     "r7_6_2721": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
-    "r7_6_no_map_2721": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd"
+    "r7_6_no_map_2721": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_6_2": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_6_2_no_map": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_6_2_scoreboard": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd",
+    "r7_6_2_no_map_scoreboard": "a9e2b1b8a3c4ed2a5795ac2457bab9271779d707451f559ec179ef309361dfdd"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tableviews_assets_all.bundle",
@@ -187,7 +223,11 @@
     "r7_6_no_map": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
     "stock_2721": "290428a9dc143016a4c49d148641440c2845af351b52a337c0f8ad0e7f0bfbfe",
     "r7_6_2721": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
-    "r7_6_no_map_2721": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc"
+    "r7_6_no_map_2721": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_6_2": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_6_2_no_map": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_6_2_scoreboard": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc",
+    "r7_6_2_no_map_scoreboard": "7c4730a8e39883219374d8af76cdf13c62df7ee0233d09708c2372785ed5a0cc"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-tileslayouts_assets_all.bundle",
@@ -206,7 +246,11 @@
     "r7_6_no_map": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
     "stock_2721": "77a875e1029eb7d399d31f1eb36b2f4d5e54a3faf01cb38b1a7f27a4c0df4531",
     "r7_6_2721": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
-    "r7_6_no_map_2721": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c"
+    "r7_6_no_map_2721": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_6_2": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_6_2_no_map": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_6_2_scoreboard": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c",
+    "r7_6_2_no_map_scoreboard": "7e456ae76ffc769a9f0af90a034f9460c550bf49a30a0fd8a441753b0f244c6c"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_gameworldvisualtreeassetpreload.bundle",
@@ -225,7 +269,11 @@
     "r7_6_no_map": "134ee7e3d0613e209d8bd56510f559cc57126ce7eba3478e69f12b165fd85b7c",
     "stock_2721": "187fda11a002093ce19a6562cc79379d94c2add9a5407e4e107e9243b4ade9a8",
     "r7_6_2721": "8dd902fb6454d667351f152087bdbfadc39fc3e9dfd5e68225ffae0822be3f4d",
-    "r7_6_no_map_2721": "001d0aba656ba40f82719c9ee0fca2b74c696c6c82a10c3f7563cce33656f85b"
+    "r7_6_no_map_2721": "001d0aba656ba40f82719c9ee0fca2b74c696c6c82a10c3f7563cce33656f85b",
+    "r7_6_2": "8dd902fb6454d667351f152087bdbfadc39fc3e9dfd5e68225ffae0822be3f4d",
+    "r7_6_2_no_map": "001d0aba656ba40f82719c9ee0fca2b74c696c6c82a10c3f7563cce33656f85b",
+    "r7_6_2_scoreboard": "8dd902fb6454d667351f152087bdbfadc39fc3e9dfd5e68225ffae0822be3f4d",
+    "r7_6_2_no_map_scoreboard": "001d0aba656ba40f82719c9ee0fca2b74c696c6c82a10c3f7563cce33656f85b"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_globalvisualtreeassetpreload.bundle",
@@ -244,7 +292,11 @@
     "r7_6_no_map": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
     "stock_2721": "654171076b549f0df65eba272e5f2a4904662771c785644ed2a10229d1d742fa",
     "r7_6_2721": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
-    "r7_6_no_map_2721": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657"
+    "r7_6_no_map_2721": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
+    "r7_6_2": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
+    "r7_6_2_no_map": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
+    "r7_6_2_scoreboard": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657",
+    "r7_6_2_no_map_scoreboard": "97fe0c6c4500fb5080b5ef7256af4409a3ae1b05afa94bf631b4eb602e862657"
   },
   {
     "path": "fm_Data/StreamingAssets/aa/StandaloneWindows64/ui-visualtreeassets_assets_matchvisualtreeassetpreload.bundle",
@@ -263,6 +315,10 @@
     "r7_6_no_map": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c",
     "stock_2721": "f15c40af7f806eb8d6a186576b1534fc22a10b504b75a1b6925bc81562301fc3",
     "r7_6_2721": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c",
-    "r7_6_no_map_2721": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c"
+    "r7_6_no_map_2721": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c",
+    "r7_6_2": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c",
+    "r7_6_2_no_map": "4a92e67554f1e6fc387320fc5500f2cf5d52fc10b208258d5fc96007d943ee1c",
+    "r7_6_2_scoreboard": "d1dfb8f602d0d7ae813096eed351063d4c6fa5f11669d46c0f031d5d0c3a9fa9",
+    "r7_6_2_no_map_scoreboard": "d1dfb8f602d0d7ae813096eed351063d4c6fa5f11669d46c0f031d5d0c3a9fa9"
   }
 ]

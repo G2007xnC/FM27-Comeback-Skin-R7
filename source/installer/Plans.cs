@@ -6,7 +6,7 @@ internal static class Plans { internal static readonly int[][] Rows = {
     new int[]{5,22574,22835,0},
     new int[]{5,86410,86441,0},
     new int[]{4,338091,341107,0},
-    new int[]{2,1156479,13230147,0},
+    new int[]{2,1156479,13230276,0},
     new int[]{5,190477,192961,0},
     new int[]{5,369013,372591,0},
     new int[]{5,936758,945412,0},

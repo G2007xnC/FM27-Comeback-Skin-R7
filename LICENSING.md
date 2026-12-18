@@ -4,7 +4,7 @@ The R7 compatibility contributors release their original installer code, patch s
 
 | Material | Terms |
 | --- | --- |
-| R7 contributors' source and accompanying documentation under [source/](source/) | MIT. This includes the seven C# installer files, Windows application manifest, and the contributors' scripts for editing, building and checking the release. External libraries and compilers retain their own licenses. |
+| R7 contributors' source and accompanying documentation under [source/](source/) | MIT. This includes the nine C# installer files, Windows application manifest, and the contributors' scripts for editing, building and checking the release. External libraries and compilers retain their own licenses. |
 | Archivo font software | [SIL Open Font License 1.1](licenses/Archivo-OFL-1.1.txt). Preserve the upstream notice. |
 | Original Comeback Skin design, club picture mapping data, and placeholder images | Credited to FM Extra Time. We have no verified open-source grant covering these materials. |
 | Football Manager resources, including game-derived content inside the [12 bundles and two catalogs](skin/fm_Data/StreamingAssets/aa/) | No license to the underlying game content is granted here. |

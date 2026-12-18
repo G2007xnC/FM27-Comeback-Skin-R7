@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild and hash-check R7.6.1's resource streams from user-supplied files. No installer is read or run."""
+"""Rebuild and hash-check R7.6.2's resource streams from user-supplied files. No installer is read or run."""
 import argparse
 import base64
 import hashlib
@@ -23,7 +23,7 @@ def digest(data):
 def checked(path, expected, label):
     data = path.read_bytes()
     if digest(data) != expected:
-        raise ValueError(f"{label} does not match R7.6.1's recorded SHA-256.")
+        raise ValueError(f"{label} does not match R7.6.2's recorded SHA-256.")
     return data
 
 
@@ -92,7 +92,7 @@ def reconstruct(args):
     ref_plans = canonical["Plans.cs"].decode("ascii")
     rows = re.findall(r'new Entry\(@"([^"]+)", ((?:"[0-9a-f]{64}", ){2,}"[0-9a-f]{64}")\)', cat)
     if len(rows) != 14 or len({row[0] for row in rows}) != 14:
-        raise ValueError("Expected 14 entries in the R7.6.1 catalog.")
+        raise ValueError("Expected 14 entries in the R7.6.2 catalog.")
     aux = expected["aux_inputs"]
     mapping = checked(args.club_data / "team_map.txt", aux["team_map.txt"], "Team mapping")
     blank = checked(args.club_data / "fmet_city_none.png", aux["fmet_city_none.png"], "City placeholder")
@@ -132,6 +132,11 @@ def reconstruct(args):
         generated = "internal static class Plans { internal static readonly int[][] Rows = {\n" + rows_csharp + "};}\n"
         if generated != ref_plans:
             raise ValueError(f"Plans.cs mismatch with zlib {zlib.ZLIB_RUNTIME_VERSION}. Use the Python, zlib and Git versions recorded in expected.json.")
+        # The optional add-ons have independent inputs. Copy only the nine verified streams.
+        for key in ("fullWidth", "scoreText", "boardFiles",
+                    *(f"s{i}board_{edition}" for i in (0, 1, 13) for edition in ("map", "no_map"))):
+            blob = checked(args.patches / key, expected["payload"][key]["sha256"], key)
+            (records / key).write_bytes(blob)
         result = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p.read_bytes())} for p in records.iterdir()}
         if result != expected["payload"]:
             bad = sorted(k for k in set(result) | set(expected["payload"]) if result.get(k) != expected["payload"].get(k))
@@ -143,9 +148,10 @@ def reconstruct(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--patches", required=True, type=Path, help="verified optional streams from the patch build or exported installer")
     ap.add_argument("--stock", required=True, type=Path, help="directory containing the stock 27.2.1 fm_Data tree")
-    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.6.1 fm_Data tree")
-    ap.add_argument("--no-map", required=True, type=Path, help="directory containing the R7.6.1 no-map fm_Data tree")
+    ap.add_argument("--skin", required=True, type=Path, help="directory containing the published R7.6.2 fm_Data tree")
+    ap.add_argument("--no-map", required=True, type=Path, help="directory containing the R7.6.2 no-map fm_Data tree")
     ap.add_argument("--club-data", required=True, type=Path, help="original clubpics directory")
     ap.add_argument("--font-license", required=True, type=Path, help="original Archivo font license file")
     ap.add_argument("--installer-source", type=Path, default=HERE.parent / "installer", help="published installer C# directory")

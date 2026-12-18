@@ -6,7 +6,8 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-from build_27_2_1 import DIALOG, EDITIONS, PREFIX, compare_objects, verify
+from build_27_2_1 import DIALOG, EDITIONS, compare_objects, verify
+PREFIX = "FM27-Comeback-Skin-27.2.1-R7.6.2"
 from build_r7_6 import TRIP
 from build_r7_2 import match_geometry, player_header, rule
 from build_r7_3 import FRAME, PITCH
@@ -92,7 +93,7 @@ def packages(folder):
         check(archive.namelist() == ["ComebackSkinSetup.exe"] and
               sha(archive.read("ComebackSkinSetup.exe")) == expected["installer_sha256"], "Installer")
     for key, suffix in EDITIONS.items():
-        verify(folder / key, key + "_2721")
+        verify(folder / key, "r7_6_2" if key == "r7_6" else "r7_6_2_no_map")
         with ZipFile(folder / (PREFIX + suffix)) as archive:
             check(archive.namelist() == sorted(r["path"] for r in MANIFEST) and
                   all(archive.read(name) == (folder / key / name).read_bytes()
@@ -102,7 +103,7 @@ def packages(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path, help="published R7.6 skin")
-    parser.add_argument("release", type=Path, help="R7.6.1 build output including the published installer ZIP")
+    parser.add_argument("release", type=Path, help="R7.6.2 build output including the published installer ZIP")
     args = parser.parse_args()
     packages(args.release)
     verify(args.baseline, "r7_6")

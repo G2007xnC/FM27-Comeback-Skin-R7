@@ -10,23 +10,43 @@
     "zlib": "1.3.2",
     "git": "git version 2.55.0.windows.5"
   },
-  "release": "FM27 Comeback Skin R7.6.1 for Windows Steam 27.2.1",
+  "release": "FM27 Comeback Skin R7.6.2 for Windows Steam 27.2.1",
   "payload": {
     "blank": {
       "bytes": 1596,
       "sha256": "38e83c1929b7389b8f2b095ff2b967253821a950392359f8b5efee17610deaae"
+    },
+    "boardFiles": {
+      "bytes": 27775,
+      "sha256": "91a4acc5e8719f6526b9d5672d4025013798c81d3dc69b8b382f0364157cd5ae"
+    },
+    "fullWidth": {
+      "bytes": 13415,
+      "sha256": "3049d5220a583cf34c51f57a2d58fabda9434d342992c4c813a3328f0e7c2d5d"
     },
     "g0_0": {
       "bytes": 1280670,
       "sha256": "e7c1ee146644011f887470f7e8e1b9adeeba07cbc262902ced42771f08a31c30"
     },
     "g0_1": {
-      "bytes": 472,
-      "sha256": "e9773f6ab87804763d0822662f8fd34904e72502f5df000943752c48bb37b950"
+      "bytes": 471,
+      "sha256": "8bd2f1fa99035875d3c709001cbd082ec94fbf98b1283fc956c8480b9faadb13"
     },
     "g0_nomap": {
       "bytes": 154,
       "sha256": "01e4f8265456eb69fb76a3d174cd4cda1f70a2492688e4bfe95e5583a9058db4"
+    },
+    "g1_0": {
+      "bytes": 53,
+      "sha256": "8905c97cc388f347b03e8b4a7aca4c212615da914cfd9e3ae12ca73101f2718d"
+    },
+    "g1_1": {
+      "bytes": 52,
+      "sha256": "af13f3aad42b9f5c6847be10f1a73ba497e776cb7fabc091017e685847aecdbc"
+    },
+    "g1_nomap": {
+      "bytes": 53,
+      "sha256": "193cc680535e5ba914405376b9503aaa3a8602ddab74518da08bd2a97d4e2aa3"
     },
     "g10_0": {
       "bytes": 932994,
@@ -60,18 +80,6 @@
       "bytes": 300541,
       "sha256": "739f91fbcb7bcd5a93a90bc26b5c4a11adfce36b0c05afb12209a9ed463f4fb8"
     },
-    "g1_0": {
-      "bytes": 53,
-      "sha256": "8905c97cc388f347b03e8b4a7aca4c212615da914cfd9e3ae12ca73101f2718d"
-    },
-    "g1_1": {
-      "bytes": 53,
-      "sha256": "8b3f46179fd136f62cf5522ca196d7ffd73f3cb701a089915cc581169cf63aa3"
-    },
-    "g1_nomap": {
-      "bytes": 53,
-      "sha256": "cb292a0e72407354de329a31e800bce15e233fe861d54409759c0fd202868b46"
-    },
     "g2_0": {
       "bytes": 58947,
       "sha256": "6f09fad20fea2927a588ae766f75466488ae5ba76bc3e09482a16d3b7e07b10a"
@@ -101,12 +109,12 @@
       "sha256": "cd0e7ce2f6a71703828655e049977bf5cdd8bb072c46c799971e4c1e99ccffdc"
     },
     "g7_0": {
-      "bytes": 10750299,
-      "sha256": "c7578c60a6cf1738be52f23fcd016f40b7939c9185ef5cffd7d56e02b2095eae"
+      "bytes": 10750441,
+      "sha256": "7aee5c2cfb0ec2f1acf8772b47ca947f99fa28c3694922143d4cf3c89d01934b"
     },
     "g7_1": {
-      "bytes": 738223,
-      "sha256": "8cad81ae54b75a1b00795d364af7d121f11fbcbfe7b2a268722862a240bf4ee4"
+      "bytes": 738615,
+      "sha256": "2e78c4f0feb5579393cb8ec0e2d3510cab00fe3f25b48bc290dd225105b27877"
     },
     "g8_0": {
       "bytes": 186700,
@@ -120,24 +128,54 @@
       "bytes": 2008,
       "sha256": "37a689e44fb667469d600029731bb3e2e0cd2dc623ed88cfdc8b8e05dd75615c"
     },
+    "s0board_map": {
+      "bytes": 1389164,
+      "sha256": "39eda7aebc2e8edda1ca2756513c8e27f5c924e97f9810b8a5ab000ad85afb26"
+    },
+    "s0board_no_map": {
+      "bytes": 1389165,
+      "sha256": "5f573a6f872b6c9814e931bd6f1b5c247116890e16ab9b768b659dae948e93c1"
+    },
+    "s13board_map": {
+      "bytes": 444746,
+      "sha256": "87a72d95a3eb695472f4a797e56bc35f24b42acf54e57fa03f7f9fc5c0d996a6"
+    },
+    "s13board_no_map": {
+      "bytes": 444746,
+      "sha256": "87a72d95a3eb695472f4a797e56bc35f24b42acf54e57fa03f7f9fc5c0d996a6"
+    },
+    "s1board_map": {
+      "bytes": 52,
+      "sha256": "2a75780a207984275014e0aea442e0a3205d3802c3395eb65ce4b07ab716754c"
+    },
+    "s1board_no_map": {
+      "bytes": 52,
+      "sha256": "bf69034fa51eb1c7e00ae39d9a3858bfc0363946d417e1a7b95156eb0a5dca91"
+    },
+    "scoreText": {
+      "bytes": 2446128,
+      "sha256": "4bbe3e67c98b83d905f943a47553cef3d5b96d03b6af1fff58a9b7ccb580db4d"
+    },
     "team": {
       "bytes": 597664,
       "sha256": "07ca23b489e5779c925a4518155c6ba13268c34c9e5bd44bde9b919fd4edab6d"
     }
   },
   "lf_source_sha256": {
-    "Plans.cs": "bb9ee46d36f1ca9e1315aaeb509f01c3c970e861dbdbf93050c4263657b4a015",
-    "Files.cs": "98e2804d3b8a222826d09d2aa512cb53cd156a19ea25a217b1e5d447ec129fa6",
-    "Installer.cs": "256ecc98e9ac379cdeac1f6945c7af1b0574947c154dd7b7b27b0e17efaf6188",
+    "BoardData.cs": "818a16027ee2e58cbfc5de721922aa56971879faade3dcce2d6d851597fe9abf",
+    "Files.cs": "59c20159b0f8f62db58e304736198038a9d210856b3ce367567b374904f033a7",
+    "Installer.cs": "dd510d2afe706b6ea7eccb2b7c2b359c0fa08688978cc20848d3f4fd2f97d49b",
+    "Options.cs": "737f374ddc6cdbbd5b931677b07179613b920422b781b15c38032d4de5df72d7",
     "PhotoData.cs": "aa9cad65d9e61039cca5c20799a8e4b4c24730c692444c7195b54c015687ef0c",
     "Pictures.cs": "d6ac247f9d511b0189e1a0da5fb85990dc8b003438911353d7a52f8c6f1afb76",
+    "Plans.cs": "76b6e4249f5b8b94756a32c0ed3bea89c2dab886e41d54b5f9e290afc6c48424",
     "Setup.manifest": "95467b4b02d09d85f90a1451641a6cfd4fdcedbc383db686ead781df5278ff92",
-    "SetupUI.cs": "4e795fcabcddca6a16fb1cf16c85ba1e81fc2a374264c8f68914b869f493e46f",
-    "UserPackage.cs": "a8e8748a80fe5abc1f411e2f8d056810c8a35277241da072997a2a3f1cf7dadb"
+    "SetupUI.cs": "342c6badb2105505c43620f89b8f02e7f8f508f07411b507847c471f09b07ae0",
+    "UserPackage.cs": "d46ad7c4772be0cf28eec2fc4142f31124bd063ee4fc3c866bd6b97ed0378dd9"
   },
-  "installer_bytes": 37363712,
-  "installer_sha256": "c18728123dbc63b6f8446f4a005d29f5da8e419a80bdecb3dee022206e26a6e9",
-  "normalized_sha256": "f025a5ffcc534080153daa9f8db877c2c294c49be0198dcf6fce3b5e88c5f751",
-  "release_zip_sha256": "e928e4c1cacf7b1851b2412e95846dc007d6e2050329625996d0fb6ed129eb5e",
-  "release_zip_bytes": 37273932
+  "installer_bytes": 43535872,
+  "installer_sha256": "adc8384c362e9684f23a080736fd25ef81172304277a3ef6677695c9858d2b01",
+  "normalized_sha256": "b75c217f5945109c074a3ca4cc19379b9e10c266557aeef8d02ccd55652c2aef",
+  "release_zip_sha256": "493abfc063cc69afc00a8fc3b774f517eba9220d21c56835dc16c052a5b3808f",
+  "release_zip_bytes": 43292935
 }

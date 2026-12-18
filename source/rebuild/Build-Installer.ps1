@@ -25,7 +25,7 @@ foreach ($key in $names) {
 }
 $framework = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
 $compiler = (Get-Item -LiteralPath (Join-Path $framework 'csc.exe')).FullName
-$cs = 'Files.cs','Installer.cs','PhotoData.cs','Pictures.cs','Plans.cs','SetupUI.cs','UserPackage.cs'
+$cs = 'Files.cs','Installer.cs','PhotoData.cs','Pictures.cs','Plans.cs','BoardData.cs','Options.cs','SetupUI.cs','UserPackage.cs'
 $sourcePaths = @($cs | ForEach-Object { (Get-Item -LiteralPath (Join-Path $src $_)).FullName })
 $manifest = (Get-Item -LiteralPath (Join-Path $src 'Setup.manifest')).FullName
 $refNames = 'WindowsBase','PresentationCore','System.Xaml','System.Windows.Forms','System.Drawing'
